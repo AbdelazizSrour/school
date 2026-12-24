@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مدرسة غرب تيرة الثانوية المشتركة | بوابة النتائج الإلكترونية</title>
+  <meta name="description" content="بوابة الاستعلام عن نتيجة امتحانات نصف العام الدراسي 2026/2027 - مدرسة غرب تيرة الثانوية المشتركة" />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Firebase Compat SDK v10 (works on HTTPS, HTTP, and local file://) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- SheetJS for Excel (.xlsx, .xls, .csv) Import & Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #0f2c59;
+      --primary-light: #1b4585;
+      --primary-dark: #091c3b;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --gold: #c9922b;
+      --gold-soft: #fef6e4;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 44, 89, 0.06);
+      --shadow: 0 10px 30px rgba(15, 44, 89, 0.09);
+      --shadow-lg: 0 20px 50px rgba(15, 44, 89, 0.16);
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(13, 148, 136, 0.07) 0%, transparent 35%),
+        radial-gradient(circle at 88% 90%, rgba(15, 44, 89, 0.07) 0%, transparent 40%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========= HEADER ========= */
+    .site-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 2.2rem 1.25rem 3.4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .site-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--accent), var(--gold), transparent);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .school-crest {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(201, 146, 43, 0.7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .school-crest svg {
+      width: 42px;
+      height: 42px;
+      color: #fef3c7;
+    }
+
+    .header-subtitle {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.2px;
+    }
+
+    /* Hidden admin trigger: intentionally styled as plain heading */
+    #schoolNameTrigger {
+      font-size: clamp(1.45rem, 4.2vw, 2.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      margin-bottom: 0.55rem;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      display: inline-block;
+    }
+
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      padding: 0.42rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ========= MAIN CONTAINER ========= */
+    .main-container {
+      width: 100%;
+      max-width: 920px;
+      margin: -2.1rem auto 2.5rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    /* Announcement Banner */
+    .announcement-bar {
+      background: var(--gold-soft);
+      border: 1px solid #f3d082;
+      color: #78350f;
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .announcement-bar svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+    }
+
+    /* Search Card */
+    .search-card {
+      max-width: 650px;
+      margin: 0 auto 1.5rem;
+      text-align: center;
+    }
+
+    .search-card h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .search-card .helper {
+      color: var(--text-light);
+      font-size: 0.94rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .input-wrap .input-icon {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .seat-input {
+      width: 100%;
+      height: 54px;
+      padding: 0 3rem 0 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .seat-input::placeholder {
+      font-weight: 500;
+      font-size: 0.96rem;
+      color: #94a3b8;
+      letter-spacing: 0;
+    }
+
+    .seat-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(15, 44, 89, 0.12);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.65rem 1.35rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 44, 89, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 44, 89, 0.32);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger-solid:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-search {
+      height: 54px;
+      padding: 0 1.8rem;
+      border-radius: var(--radius);
+      font-size: 1.02rem;
+    }
+
+    /* Alerts */
+    .alert {
+      margin-top: 1.15rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      text-align: right;
+    }
+
+    .alert svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: #92400e;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* Maintenance Box */
+    .maintenance-card {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .maintenance-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 2px solid var(--warning-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+
+    .maintenance-icon svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    .spinner-dark {
+      border-color: rgba(15, 44, 89, 0.2);
+      border-top-color: var(--primary);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========= RESULT STATEMENT ========= */
+    .result-card {
+      padding: 0;
+      overflow: hidden;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border-bottom: 2px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .result-title-block .official-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: #ccfbf1;
+      padding: 0.15rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .result-title-block h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .result-title-block p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .result-print-header {
+      display: none;
+      text-align: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .result-body {
+      padding: 1.75rem 2rem;
+    }
+
+    .student-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+
+    .meta-item .label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-item .value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .kpi-box {
+      border-radius: var(--radius);
+      padding: 1.1rem 1rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .kpi-box.primary-kpi {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .kpi-box.primary-kpi .kpi-label {
+      color: #cbd5e1;
+    }
+
+    .kpi-box.primary-kpi .kpi-value {
+      color: #ffffff;
+    }
+
+    .kpi-box .kpi-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-box .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-box .kpi-sub {
+      font-size: 0.82rem;
+      opacity: 0.85;
+      margin-top: 0.15rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .status-pass {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .status-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .status-neutral {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 360px;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.num-cell, th.num-cell {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-notes {
+      margin-top: 1.3rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--gold-soft);
+      border-right: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      color: #78350f;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.65rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-disclaimer {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-light);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.75);
+      margin-top: auto;
+    }
+
+    /* ========= MODALS ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 28, 59, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 1.75rem;
+      position: relative;
+      animation: fadeUp 0.2s ease;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.modal-lg {
+      max-width: 760px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.11);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-control {
+      padding-left: 2.75rem;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      left: 0.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .toggle-pw:hover {
+      color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .form-hint {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 0.25rem;
+    }
+
+    /* ========= ADMIN PANEL ========= */
+    .admin-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 900;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .admin-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(201, 146, 43, 0.25);
+      border: 1px solid rgba(201, 146, 43, 0.65);
+      color: #fef3c7;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .conn-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .conn-pill.offline .conn-dot {
+      background: #ef4444;
+    }
+
+    .admin-content {
+      width: 100%;
+      max-width: 1180px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .stat-card .stat-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 0.15rem;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.35rem;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: fit-content;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all var(--transition);
+    }
+
+    .tab-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 44, 89, 0.22);
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+
+    .dropzone-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 0.75rem;
+      color: var(--accent-dark);
+      background: #ccfbf1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropzone-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .dropzone h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .dropzone p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+
+    .upload-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #dbeafe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .page-info {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 0.5rem;
+    }
+
+    /* Dynamic Subjects Editor */
+    .subject-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.85rem;
+    }
+
+    .switch-row .info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .switch-row .info span {
+      font-size: 0.84rem;
+      color: var(--text-light);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: '';
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    .code-block {
+      direction: ltr;
+      text-align: left;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-light);
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      opacity: 0.45;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: min(360px, calc(100vw - 2.5rem));
+    }
+
+    .toast {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 0.8rem 1.1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-right: 4px solid var(--accent);
+      animation: fadeUp 0.2s ease;
+    }
+
+    .toast.error {
+      border-right-color: var(--danger);
+      background: #7f1d1d;
+    }
+
+    .toast.success {
+      border-right-color: #10b981;
+      background: #064e3b;
+    }
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width: 640px) {
+      .card { padding: 1.35rem 1.1rem; }
+      .result-header { padding: 1.2rem 1.1rem; }
+      .result-body { padding: 1.2rem 1.1rem; }
+      .search-form { flex-direction: column; }
+      .btn-search { width: 100%; }
+      .subject-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .subject-row input:first-child {
+        grid-column: 1 / -1;
+      }
+      .admin-topbar { padding: 0.85rem 1rem; }
+    }
+
+    /* ========= PRINT STYLES ========= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .site-header,
+      .announcement-bar,
+      .search-card,
+      .site-footer,
+      .result-header,
+      .result-actions,
+      .admin-overlay,
+      .modal-backdrop,
+      .toast-container {
+        display: none !important;
+      }
+      .main-container {
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .card.result-card {
+        border: 2px solid #0f2c59 !important;
+        box-shadow: none !important;
+        border-radius: 6px !important;
+      }
+      .result-print-header {
+        display: block !important;
+      }
+      .result-body {
+        padding: 1.25rem !important;
+      }
+      .kpi-box.primary-kpi {
+        background: #f1f5f9 !important;
+        color: #0f2c59 !important;
+        border: 1.5px solid #0f2c59 !important;
+      }
+      .kpi-box.primary-kpi .kpi-label,
+      .kpi-box.primary-kpi .kpi-value {
+        color: #0f2c59 !important;
+      }
+      thead th {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      th, td {
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========= STUDENT PORTAL HEADER ========= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="school-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <div class="header-subtitle" id="displaySubtitle">وزارة التربية والتعليم والتعليم الفني • بوابة النتائج الإلكترونية</div>
+      <h1 id="schoolNameTrigger">مدرسة غرب تيرة الثانوية المشتركة</h1>
+      <div>
+        <span class="exam-badge" id="displayExamTitle">نتيجة امتحانات نصف العام الدراسي 2026/2027</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========= STUDENT PORTAL MAIN ========= -->
+  <main class="main-container">
+
+    <!-- Optional Announcement Banner -->
+    <div id="announcementBar" class="announcement-bar hidden">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span id="announcementText"></span>
+    </div>
+
+    <!-- Maintenance State -->
+    <section id="maintenanceView" class="card maintenance-card hidden">
+      <div class="maintenance-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h2 style="color: var(--primary); margin-bottom: 0.5rem;">البوابة مغلقة مؤقتاً</h2>
+      <p id="maintenanceMessage" style="color: var(--text-muted); font-size: 1rem;">جاري مراجعة ورفع نتائج الامتحانات الآن. يُرجى المحاولة لاحقاً.</p>
+    </section>
+
+    <!-- Search Card -->
+    <section id="searchSection" class="card search-card">
+      <h2>الاستعلام عن نتيجة الطالب</h2>
+      <p class="helper">أدخل رقم الجلوس الخاص بك ثم اضغط على «عرض النتيجة» للاطلاع على بيان الدرجات.</p>
+
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="seatInput"
+            class="seat-input"
+            inputmode="numeric"
+            placeholder="اكتب رقم الجلوس هنا"
+            aria-label="رقم الجلوس"
+            required
+          />
+        </div>
+        <button type="submit" id="searchBtn" class="btn btn-primary btn-search">
+          <span id="searchBtnText">عرض النتيجة</span>
+        </button>
+      </form>
+
+      <div id="searchAlert" class="alert hidden" role="alert"></div>
+    </section>
+
+    <!-- Result Statement Card -->
+    <section id="resultSection" class="card result-card hidden" aria-live="polite">
+      <div class="result-header">
+        <div class="result-title-block">
+          <span class="official-label">بيان درجات الطالب</span>
+          <h3 id="resHeaderName"></h3>
+          <p id="resHeaderExam"></p>
+        </div>
+        <div>
+          <span id="resTopStatus"></span>
+        </div>
+      </div>
+
+      <div class="result-body">
+        <!-- Print-only header -->
+        <div class="result-print-header">
+          <div id="printSubtitle" style="font-size: 0.9rem; color: #334155;"></div>
+          <h2 id="printSchoolName" style="font-size: 1.45rem; color: #0f2c59; margin: 0.25rem 0;"></h2>
+          <div id="printExamTitle" style="font-size: 1.05rem; font-weight: 700;"></div>
+        </div>
+
+        <!-- Student Metadata -->
+        <div class="student-meta-grid" id="resMetaGrid"></div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="resKpiGrid"></div>
+
+        <!-- Subjects Table -->
+        <div id="resSubjectsBlock" class="hidden">
+          <h4 class="section-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            تفاصيل درجات المواد
+          </h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المادة الدراسية</th>
+                  <th class="num-cell">درجة الطالب</th>
+                  <th class="num-cell" id="maxColHeader">النهاية العظمى</th>
+                </tr>
+              </thead>
+              <tbody id="resSubjectsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div id="resNotesBox" class="result-notes hidden"></div>
+
+        <!-- Actions -->
+        <div class="result-actions">
+          <button type="button" class="btn btn-secondary" id="newSearchBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            استعلام عن طالب آخر
+          </button>
+          <button type="button" class="btn btn-accent" id="printResultBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            طباعة بيان الدرجات
+          </button>
+        </div>
+
+        <p class="result-disclaimer" id="resDisclaimer">هذا البيان استرشادي للاطلاع الإلكتروني فقط، والمرجع الرسمي هو كشوف النتيجة المعتمدة بالمدرسة.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div id="footerSchoolText">مدرسة غرب تيرة الثانوية المشتركة • جميع الحقوق محفوظة</div>
+  </footer>
+
+  <!-- ========= HIDDEN ADMIN LOGIN MODAL ========= -->
+  <div id="adminLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">دخول لوحة تحكم الإدارة</h3>
+        <button type="button" class="close-btn" id="closeLoginModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminPasswordInput">كلمة مرور الإدارة</label>
+          <div class="password-wrap">
+            <input type="password" id="adminPasswordInput" class="form-control" placeholder="أدخل كلمة المرور" required />
+            <button type="button" class="toggle-pw" data-target="adminPasswordInput" aria-label="إظهار أو إخفاء كلمة المرور">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="loginAlert" class="alert alert-danger hidden" style="margin-top: 0.25rem; margin-bottom: 1rem;"></div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">دخول إلى اللوحة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========= ADMIN PANEL FULL OVERLAY ========= -->
+  <div id="adminPanel" class="admin-overlay hidden" role="dialog" aria-modal="true" aria-label="لوحة تحكم الإدارة">
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <h2 id="adminSchoolTitle">مدرسة غرب تيرة الثانوية المشتركة</h2>
+        <span class="admin-pill">لوحة تحكم الإدارة</span>
+        <span class="conn-pill" id="connPill">
+          <span class="conn-dot"></span>
+          <span id="connText">متصل بالسحابة</span>
+        </span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="exitAdminBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        العودة لبوابة الطلاب
+      </button>
+    </header>
+
+    <div class="admin-content">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">إجمالي الطلاب المرفوعين</div>
+          <div class="stat-val" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">نسبة النجاح (المسجل لهم حالة)</div>
+          <div class="stat-val" id="statPassRate">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">حالة البوابة للطلاب</div>
+          <div class="stat-val" id="statPortalState" style="font-size: 1.2rem; padding-top: 0.35rem;">متاحة الآن</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">قاعدة البيانات المرتبطة</div>
+          <div class="stat-val" style="font-size: 1rem; padding-top: 0.45rem; direction: ltr; text-align: right;">school-bc818</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="tabs-bar" aria-label="أقسام الإدارة">
+        <button type="button" class="tab-btn active" data-tab="results">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          النتائج والطلاب
+        </button>
+        <button type="button" class="tab-btn" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          إعدادات المدرسة
+        </button>
+        <button type="button" class="tab-btn" data-tab="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          الأمان وتغيير كلمة المرور
+        </button>
+      </nav>
+
+      <!-- TAB 1: RESULTS -->
+      <div id="tab-results" class="tab-pane">
+        <!-- Upload Card -->
+        <div class="card" style="margin-bottom: 1.35rem;">
+          <h3 style="color: var(--primary); font-size: 1.15rem; margin-bottom: 0.35rem;">رفع شيت درجات إكسل (Excel / CSV)</h3>
+          <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 1rem;">
+            أي ملف إكسل ترفعه يُحفظ مباشرة في قاعدة البيانات السحابية ويظهر فوراً للطلاب على موبايلاتهم. يمكنك كتابة النهاية العظمى بين قوسين بجانب اسم المادة مثل: <strong>اللغة العربية (50)</strong>.
+          </p>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" class="hidden" />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h4>اضغط لاختيار ملف الإكسل أو اسحبه وأفلته هنا</h4>
+            <p>الصيغ المدعومة: .xlsx ، .xls ، .csv — يجب أن يحتوي الشيت على عمود «رقم الجلوس» وعمود «الاسم»</p>
+          </div>
+
+          <div class="upload-options">
+            <div class="radio-group">
+              <label><input type="radio" name="uploadMode" value="merge" checked /> دمج وتحديث النتائج الحالية</label>
+              <label><input type="radio" name="uploadMode" value="replace" /> استبدال جميع النتائج السابقة بالكامل</label>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadTemplateBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              تحميل نموذج إكسل فارغ
+            </button>
+          </div>
+
+          <div id="uploadProgressBox" class="progress-wrap hidden">
+            <div class="progress-label">
+              <span id="uploadProgressText">جاري تجهيز البيانات...</span>
+              <span id="uploadProgressPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="uploadProgressBar"></div>
+            </div>
+          </div>
+
+          <div id="uploadAlert" class="alert hidden"></div>
+        </div>
+
+        <!-- Students List Card -->
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input type="text" id="adminSearchInput" class="form-control" style="max-width: 280px;" placeholder="بحث بالاسم أو رقم الجلوس..." />
+              <select id="adminGradeFilter" class="form-control" style="max-width: 190px;">
+                <option value="">كل الصفوف / الشعب</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-accent btn-sm" id="addStudentBtn">+ إضافة طالب</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportExcelBtn">تصدير إكسل</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshStudentsBtn">تحديث</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearAllBtn">حذف الكل</button>
+            </div>
+          </div>
+
+          <div id="adminTableLoading" class="empty-state hidden">
+            <div class="spinner spinner-dark" style="width: 30px; height: 30px; border-width: 3px;"></div>
+            <p style="margin-top: 0.7rem;">جاري تحميل بيانات الطلاب من قاعدة البيانات...</p>
+          </div>
+
+          <div id="adminTableContainer" class="table-wrap hidden">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الجلوس</th>
+                  <th>اسم الطالب</th>
+                  <th>الصف / الشعبة</th>
+                  <th class="num-cell">المجموع</th>
+                  <th class="num-cell">النسبة</th>
+                  <th class="num-cell">الحالة</th>
+                  <th class="num-cell">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminStudentsBody"></tbody>
+            </table>
+          </div>
+
+          <div id="adminEmptyState" class="empty-state hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <h4 style="color: var(--text-muted); margin-bottom: 0.25rem;">لا توجد نتائج مسجلة بعد</h4>
+            <p>ارفع ملف الإكسل بالأعلى أو اضغط على «+ إضافة طالب» لبدء إدخال النتائج.</p>
+          </div>
+
+          <div id="adminPagination" class="pagination hidden"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SETTINGS -->
+      <div id="tab-settings" class="tab-pane hidden">
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 1.15rem; margin-bottom: 1.2rem;">إعدادات المدرسة والنتيجة</h3>
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="setSchoolName">اسم المدرسة</label>
+                <input type="text" id="setSchoolName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setSubtitle">العنوان الفرعي أعلى الاسم</label>
+                <input type="text" id="setSubtitle" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setExamTitle">عنوان الامتحان / النتيجة</label>
+              <input type="text" id="setExamTitle" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setAnnouncement">شريط إعلان للطلاب (اختياري)</label>
+              <input type="text" id="setAnnouncement" class="form-control" placeholder="مثال: تُستقبل تظلمات الطلاب بمقر المدرسة خلال 15 يوماً من إعلان النتيجة" />
+              <div class="form-hint">اتركه فارغاً لإخفاء الشريط من بوابة الطلاب.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="setDisclaimer">ملاحظة أسفل بيان الدرجات</label>
+              <input type="text" id="setDisclaimer" class="form-control" />
+            </div>
+
+            <div class="switch-row">
+              <div class="info">
+                <strong>إتاحة النتيجة للطلاب الآن</strong>
+                <span>عند إغلاق هذا الخيار ستظهر للطلاب رسالة صيانة مؤقتة أثناء رفع الدرجات.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setPublished" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="form-group" id="maintenanceMsgGroup">
+              <label class="form-label" for="setMaintenanceMsg">رسالة الإغلاق المؤقت</label>
+              <input type="text" id="setMaintenanceMsg" class="form-control" />
+            </div>
+
+            <div class="switch-row">
+              <div class="info">
+                <strong>إظهار النسبة المئوية في بيان الدرجات</strong>
+                <span>يعرض بطاقة النسبة المئوية إن وُجدت أو أمكن حسابها تلقائياً.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setShowPercentage" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="switch-row">
+              <div class="info">
+                <strong>إظهار حالة الطالب (ناجح / راسب / التقدير)</strong>
+                <span>يعرض شارة الحالة في أعلى بيان الدرجات.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setShowStatus" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="settingsAlert" class="alert hidden" style="margin-bottom: 1rem;"></div>
+
+            <button type="submit" id="saveSettingsBtn" class="btn btn-primary">حفظ الإعدادات ومزامنتها</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: SECURITY -->
+      <div id="tab-security" class="tab-pane hidden">
+        <div class="card" style="margin-bottom: 1.35rem;">
+          <h3 style="color: var(--primary); font-size: 1.15rem; margin-bottom: 0.4rem;">تغيير كلمة مرور لوحة الإدارة</h3>
+          <div class="alert alert-info" style="margin-top: 0.5rem; margin-bottom: 1.25rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span><strong>تذكير بطريقة الفتح السرية:</strong> زر لوحة الإدارة مخفي تماماً عن الطلاب. لفتح نافذة الدخول مرة أخرى اضغط على <strong>اسم المدرسة 7 مرات متتالية</strong>.</span>
+          </div>
+
+          <form id="changePasswordForm" style="max-width: 480px;">
+            <div class="form-group">
+              <label class="form-label" for="pwCurrent">كلمة المرور الحالية</label>
+              <div class="password-wrap">
+                <input type="password" id="pwCurrent" class="form-control" required />
+                <button type="button" class="toggle-pw" data-target="pwCurrent" aria-label="إظهار">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pwNew">كلمة المرور الجديدة</label>
+              <div class="password-wrap">
+                <input type="password" id="pwNew" class="form-control" minlength="4" required />
+                <button type="button" class="toggle-pw" data-target="pwNew" aria-label="إظهار">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="form-hint">يفضل اختيار كلمة مرور لا تقل عن 6 أحرف وأرقام.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pwConfirm">تأكيد كلمة المرور الجديدة</label>
+              <div class="password-wrap">
+                <input type="password" id="pwConfirm" class="form-control" minlength="4" required />
+                <button type="button" class="toggle-pw" data-target="pwConfirm" aria-label="إظهار">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="passwordAlert" class="alert hidden" style="margin-bottom: 1rem;"></div>
+
+            <button type="submit" id="savePasswordBtn" class="btn btn-primary">تحديث كلمة المرور</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 0.45rem;">حالة الربط مع Firebase</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+            المنصة مرتبطة بمشروع <strong>school-bc818</strong>. تذكّر أن الوضع التجريبي (Test Mode) في Firestore ينتهي تلقائياً بعد <strong>30 يوماً</strong>؛ وبعد إعلان النتيجة يُنصح بإغلاق الكتابة مؤقتاً من تبويب <strong>Rules</strong> في Firebase Console لمنع أي تعديل خارجي غير مصرح به:
+          </p>
+          <pre class="code-block">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // بعد رفع الدرجات، يمكنك تغيير allow write إلى false لحماية النتائج
+    match /students/{seat} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    match /settings/{doc} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}</pre>
+          <div class="form-hint" style="margin-top: 0.6rem;">ملاحظة: عند حاجتك لرفع نتائج جديدة أو تعديل الإعدادات في التيرم القادم، أعد تفعيل القواعد مؤقتاً ثم أغلقها بعد الانتهاء. ولحماية أعلى دائمة مستقبلاً يُفضل تفعيل Firebase Authentication.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= ADD / EDIT STUDENT MODAL ========= -->
+  <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 id="studentModalTitle">إضافة طالب جديد</h3>
+        <button type="button" class="close-btn" id="closeStudentModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="stOriginalSeat" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="stSeat">رقم الجلوس *</label>
+            <input type="text" id="stSeat" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stName">اسم الطالب *</label>
+            <input type="text" id="stName" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stGrade">الصف / الشعبة</label>
+            <input type="text" id="stGrade" class="form-control" placeholder="مثال: الأول الثانوي / علمي علوم" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stClass">الفصل / اللجنة</label>
+            <input type="text" id="stClass" class="form-control" placeholder="اختياري" />
+          </div>
+        </div>
+
+        <div style="margin: 1rem 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
+            <strong style="color: var(--primary);">درجات المواد</strong>
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" class="btn btn-secondary btn-sm" id="autoCalcBtn">حساب المجموع والنسبة</button>
+              <button type="button" class="btn btn-accent btn-sm" id="addSubjectRowBtn">+ إضافة مادة</button>
+            </div>
+          </div>
+          <div id="subjectsEditor"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="stTotal">المجموع الكلي</label>
+            <input type="number" step="any" id="stTotal" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stMaxTotal">النهاية العظمى</label>
+            <input type="number" step="any" id="stMaxTotal" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stPercentage">النسبة المئوية (%)</label>
+            <input type="number" step="any" id="stPercentage" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stStatus">الحالة / التقدير</label>
+            <input type="text" id="stStatus" class="form-control" placeholder="مثال: ناجح / دور ثانٍ / امتياز" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="stNotes">ملاحظات (اختياري)</label>
+          <input type="text" id="stNotes" class="form-control" />
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.25rem;">
+          <button type="button" class="btn btn-secondary" id="cancelStudentModal">إلغاء</button>
+          <button type="submit" id="saveStudentBtn" class="btn btn-primary">حفظ البيانات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========= EXCEL PREVIEW MODAL ========= -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3>مراجعة ملف الإكسل قبل الرفع</h3>
+        <button type="button" class="close-btn" id="closePreviewModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <div id="previewSummary" style="margin-bottom: 1rem;"></div>
+      <div class="table-wrap" style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;">
+        <table id="previewTable"></table>
+      </div>
+      <div id="previewWarning" class="alert alert-warning hidden" style="margin-bottom: 1rem;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button type="button" class="btn btn-secondary" id="cancelPreviewBtn">إلغاء</button>
+        <button type="button" class="btn btn-accent" id="confirmUploadBtn">تأكيد الرفع إلى قاعدة البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========= 1. FIREBASE CONFIGURATION (school-bc818) ========= */
+      const firebaseConfig = {
+        apiKey: "AIzaSyAjbqt3xeHgT3UEGigEyTXCmK_LpssWw2w",
+        authDomain: "school-bc818.firebaseapp.com",
+        projectId: "school-bc818",
+        storageBucket: "school-bc818.firebasestorage.app",
+        messagingSenderId: "694338455109",
+        appId: "1:694338455109:web:1570fcf4fe1357b98b052c"
+      };
+
+      let db = null;
+      try {
+        if (typeof firebase !== 'undefined') {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+          db = firebase.firestore();
+        }
+      } catch (err) {
+        console.error('Firebase init error:', err);
+      }
+
+      /* ========= 2. DEFAULTS & STATE ========= */
+      const DEFAULT_PASSWORD_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'; // SHA-256("1234")
+      const DEFAULT_SETTINGS = {
+        schoolName: 'مدرسة غرب تيرة الثانوية المشتركة',
+        subtitle: 'وزارة التربية والتعليم والتعليم الفني • بوابة النتائج الإلكترونية',
+        examTitle: 'نتيجة امتحانات نصف العام الدراسي 2026/2027',
+        announcement: '',
+        disclaimer: 'هذا البيان استرشادي للاطلاع الإلكتروني فقط، والمرجع الرسمي هو كشوف النتيجة المعتمدة بالمدرسة.',
+        published: true,
+        maintenanceMsg: 'جاري مراجعة ورفع نتائج الامتحانات الآن. يُرجى المحاولة لاحقاً.',
+        showPercentage: true,
+        showStatus: true,
+        adminPasswordHash: DEFAULT_PASSWORD_HASH
+      };
+
+      let appSettings = { ...DEFAULT_SETTINGS };
+      let allStudents = [];
+      let filteredStudents = [];
+      let currentPage = 1;
+      const PAGE_SIZE = 25;
+      let pendingUploadStudents = [];
+      let pendingUploadMode = 'merge';
+      let tapCount = 0;
+      let tapTimer = null;
+
+      /* ========= 3. PURE-JS SHA-256 (works everywhere incl. file://) ========= */
+      function sha256(str) {
+        function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const utf8 = unescape(encodeURIComponent(str));
+        const bytes = [];
+        for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+        const bitLen = bytes.length * 8;
+        bytes.push(0x80);
+        while ((bytes.length % 64) !== 56) bytes.push(0);
+        const hi = Math.floor(bitLen / 0x100000000);
+        const lo = bitLen >>> 0;
+        bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255);
+        bytes.push((lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+
+        let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const W = new Array(64);
+        for (let i = 0; i < bytes.length; i += 64) {
+          for (let t = 0; t < 16; t++) {
+            W[t] = (bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|(bytes[i+t*4+3]);
+          }
+          for (let t = 16; t < 64; t++) {
+            const s0 = rotr(7,W[t-15])^rotr(18,W[t-15])^(W[t-15]>>>3);
+            const s1 = rotr(17,W[t-2])^rotr(19,W[t-2])^(W[t-2]>>>10);
+            W[t] = (W[t-16]+s0+W[t-7]+s1)|0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let t = 0; t < 64; t++) {
+            const S1 = rotr(6,e)^rotr(11,e)^rotr(25,e);
+            const ch = (e&f)^((~e)&g);
+            const temp1 = (h+S1+ch+K[t]+W[t])|0;
+            const S0 = rotr(2,a)^rotr(13,a)^rotr(22,a);
+            const maj = (a&b)^(a&c)^(b&c);
+            const temp2 = (S0+maj)|0;
+            h=g; g=f; f=e; e=(d+temp1)|0; d=c; c=b; b=a; a=(temp1+temp2)|0;
+          }
+          H = [(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+        }
+        return H.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
+      }
+
+      /* ========= 4. UTILITIES ========= */
+      function normalizeDigits(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+          .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+          .trim();
+      }
+
+      function normalizeSeatId(val) {
+        let s = normalizeDigits(val).replace(/\s+/g, '').replace(/\//g, '-');
+        if (/^\d+\.0+$/.test(s)) s = s.split('.')[0];
+        return s;
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function parseNumeric(val) {
+        if (val === null || val === undefined || val === '') return null;
+        if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+        const cleaned = normalizeDigits(val).replace(/[%٪,،]/g, '').trim();
+        if (cleaned === '') return null;
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function roundNum(val) {
+        if (val === null || val === undefined || !Number.isFinite(val)) return '';
+        return Number(val.toFixed(2)).toString();
+      }
+
+      function sanitizeForFirestore(obj) {
+        const out = {};
+        Object.keys(obj).forEach(k => {
+          const v = obj[k];
+          if (v === undefined) return;
+          if (Array.isArray(v)) {
+            out[k] = v.map(item => (item && typeof item === 'object' ? sanitizeForFirestore(item) : item));
+          } else if (v && typeof v === 'object' && !(v instanceof Date)) {
+            out[k] = sanitizeForFirestore(v);
+          } else {
+            out[k] = v;
+          }
+        });
+        return out;
+      }
+
+      function showToast(msg, type = '') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3500);
+      }
+
+      function showAlert(id, msg, type = 'danger') {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `alert alert-${type}`;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      function hideAlert(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function formatFirestoreError(err) {
+        if (!err) return 'حدث خطأ غير متوقع في الاتصال بقاعدة البيانات.';
+        const code = err.code || '';
+        if (code === 'permission-denied') {
+          return 'تم رفض الوصول من قاعدة البيانات. تأكد من تفعيل Firestore Database وضبط القواعد (Rules) في مشروع school-bc818.';
+        }
+        if (code === 'unavailable') {
+          return 'تعذّر الاتصال بقاعدة البيانات الآن. تحقق من اتصال الإنترنت وحاول مرة أخرى.';
+        }
+        if (code === 'not-found') {
+          return 'قاعدة البيانات غير مهيأة بعد في مشروع Firebase.';
+        }
+        return 'حدث خطأ أثناء الاتصال: ' + (err.message || code);
+      }
+
+      function setConnStatus(online, text) {
+        const pill = document.getElementById('connPill');
+        const label = document.getElementById('connText');
+        if (!pill || !label) return;
+        pill.classList.toggle('offline', !online);
+        label.textContent = text || (online ? 'متصل بالسحابة' : 'غير متصل');
+      }
+
+      function getStatusBadgeClass(status) {
+        const s = String(status || '').trim();
+        if (!s) return 'status-neutral';
+        if (/ناجح|ممتاز|امتياز|جيد جدا|جيد جداً|جيد|مقبول|مكرم|ناجحة/.test(s) && !/غير/.test(s)) return 'status-pass';
+        if (/دور ثان|ملحق|موقوف|محجوب|انتظار|تحت المراجعة/.test(s)) return 'status-warn';
+        if (/راسب|راسبة|إعادة|اعادة|لم ينجح|غياب/.test(s)) return 'status-fail';
+        return 'status-neutral';
+      }
+
+      /* ========= 5. SETTINGS LOAD & APPLY ========= */
+      function applySettingsToUI() {
+        document.title = `${appSettings.schoolName} | بوابة النتائج الإلكترونية`;
+        document.getElementById('schoolNameTrigger').textContent = appSettings.schoolName;
+        document.getElementById('displaySubtitle').textContent = appSettings.subtitle || '';
+        document.getElementById('displayExamTitle').textContent = appSettings.examTitle;
+        document.getElementById('footerSchoolText').textContent = `${appSettings.schoolName} • جميع الحقوق محفوظة`;
+        document.getElementById('adminSchoolTitle').textContent = appSettings.schoolName;
+        document.getElementById('resDisclaimer').textContent = appSettings.disclaimer || '';
+
+        const annBar = document.getElementById('announcementBar');
+        const annText = document.getElementById('announcementText');
+        if (appSettings.announcement && appSettings.announcement.trim()) {
+          annText.textContent = appSettings.announcement.trim();
+          annBar.classList.remove('hidden');
+        } else {
+          annBar.classList.add('hidden');
+        }
+
+        const isPublished = appSettings.published !== false;
+        document.getElementById('maintenanceView').classList.toggle('hidden', isPublished);
+        document.getElementById('searchSection').classList.toggle('hidden', !isPublished);
+        if (!isPublished) {
+          document.getElementById('resultSection').classList.add('hidden');
+          document.getElementById('maintenanceMessage').textContent =
+            appSettings.maintenanceMsg || DEFAULT_SETTINGS.maintenanceMsg;
+        }
+        document.getElementById('statPortalState').textContent = isPublished ? 'متاحة للطلاب' : 'مغلقة مؤقتاً';
+        document.getElementById('statPortalState').style.color = isPublished ? 'var(--success)' : 'var(--warning)';
+      }
+
+      function fillSettingsForm() {
+        document.getElementById('setSchoolName').value = appSettings.schoolName || '';
+        document.getElementById('setSubtitle').value = appSettings.subtitle || '';
+        document.getElementById('setExamTitle').value = appSettings.examTitle || '';
+        document.getElementById('setAnnouncement').value = appSettings.announcement || '';
+        document.getElementById('setDisclaimer').value = appSettings.disclaimer || '';
+        document.getElementById('setPublished').checked = appSettings.published !== false;
+        document.getElementById('setMaintenanceMsg').value = appSettings.maintenanceMsg || DEFAULT_SETTINGS.maintenanceMsg;
+        document.getElementById('setShowPercentage').checked = appSettings.showPercentage !== false;
+        document.getElementById('setShowStatus').checked = appSettings.showStatus !== false;
+      }
+
+      async function loadSettings() {
+        applySettingsToUI();
+        if (!db) {
+          setConnStatus(false, 'تعذّر تحميل Firebase');
+          return;
+        }
+        try {
+          const doc = await db.collection('settings').doc('config').get();
+          if (doc.exists) {
+            appSettings = { ...DEFAULT_SETTINGS, ...doc.data() };
+            applySettingsToUI();
+          }
+          setConnStatus(true, 'متصل بالسحابة');
+        } catch (err) {
+          console.warn('Could not fetch settings:', err);
+          setConnStatus(false, 'خطأ في الاتصال');
+        }
+      }
+
+      /* ========= 6. STUDENT SEARCH & RENDER ========= */
+      document.getElementById('searchForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert('searchAlert');
+
+        const seatRaw = document.getElementById('seatInput').value;
+        const seatId = normalizeSeatId(seatRaw);
+        if (!seatId) {
+          showAlert('searchAlert', 'يُرجى إدخال رقم جلوس صحيح.', 'warning');
+          return;
+        }
+        if (!db) {
+          showAlert('searchAlert', 'تعذّر الاتصال بقاعدة البيانات. تأكد من اتصالك بالإنترنت ثم أعد تحميل الصفحة.', 'danger');
+          return;
+        }
+
+        const btn = document.getElementById('searchBtn');
+        const btnText = document.getElementById('searchBtnText');
+        btn.disabled = true;
+        btnText.innerHTML = '<span class="spinner"></span>';
+
+        try {
+          const doc = await db.collection('students').doc(seatId).get();
+          if (!doc.exists) {
+            document.getElementById('resultSection').classList.add('hidden');
+            showAlert('searchAlert', `لم يتم العثور على نتيجة مسجلة لرقم الجلوس (${seatId}). يُرجى التأكد من كتابة الرقم بشكل صحيح والمحاولة مجدداً.`, 'danger');
+            return;
+          }
+          renderStudentResult(doc.data());
+        } catch (err) {
+          console.error('Search error:', err);
+          showAlert('searchAlert', formatFirestoreError(err), 'danger');
+        } finally {
+          btn.disabled = false;
+          btnText.textContent = 'عرض النتيجة';
+        }
+      });
+
+      function renderStudentResult(st) {
+        document.getElementById('searchAlert').classList.add('hidden');
+
+        // Header
+        document.getElementById('resHeaderName').textContent = st.name || '—';
+        document.getElementById('resHeaderExam').textContent = `${appSettings.schoolName} — ${appSettings.examTitle}`;
+
+        // Print header
+        document.getElementById('printSubtitle').textContent = appSettings.subtitle || '';
+        document.getElementById('printSchoolName').textContent = appSettings.schoolName;
+        document.getElementById('printExamTitle').textContent = appSettings.examTitle;
+
+        // Top status badge
+        const topStatus = document.getElementById('resTopStatus');
+        if (appSettings.showStatus !== false && st.status) {
+          const cls = getStatusBadgeClass(st.status);
+          topStatus.innerHTML = `<span class="status-badge ${cls}">${escapeHtml(st.status)}</span>`;
+        } else {
+          topStatus.innerHTML = '';
+        }
+
+        // Metadata Grid
+        const meta = [];
+        meta.push({ label: 'اسم الطالب', value: st.name || '—' });
+        meta.push({ label: 'رقم الجلوس', value: st.seatNumber || '—' });
+        if (st.grade) meta.push({ label: 'الصف / الشعبة', value: st.grade });
+        if (st.className) meta.push({ label: 'الفصل / اللجنة', value: st.className });
+
+        document.getElementById('resMetaGrid').innerHTML = meta.map(m => `
+          <div class="meta-item">
+            <div class="label">${escapeHtml(m.label)}</div>
+            <div class="value">${escapeHtml(m.value)}</div>
+          </div>
+        `).join('');
+
+        // KPI Grid
+        const kpis = [];
+        if (st.total !== null && st.total !== undefined && st.total !== '') {
+          const sub = (st.maxTotal !== null && st.maxTotal !== undefined && st.maxTotal !== '')
+            ? `من إجمالي ${roundNum(Number(st.maxTotal))}`
+            : '';
+          kpis.push({
+            cls: 'primary-kpi',
+            label: 'المجموع الكلي',
+            value: roundNum(Number(st.total)) || escapeHtml(st.total),
+            sub
+          });
+        }
+
+        if (appSettings.showPercentage !== false && st.percentage !== null && st.percentage !== undefined && st.percentage !== '') {
+          const pctNum = parseNumeric(st.percentage);
+          const pctText = pctNum !== null ? `${roundNum(pctNum)}%` : escapeHtml(st.percentage);
+          kpis.push({
+            cls: '',
+            label: 'النسبة المئوية',
+            value: pctText,
+            sub: ''
+          });
+        }
+
+        if (appSettings.showStatus !== false && st.status) {
+          kpis.push({
+            cls: '',
+            label: 'حالة الطالب / التقدير',
+            value: escapeHtml(st.status),
+            sub: ''
+          });
+        }
+
+        const kpiGrid = document.getElementById('resKpiGrid');
+        if (kpis.length) {
+          kpiGrid.classList.remove('hidden');
+          kpiGrid.innerHTML = kpis.map(k => `
+            <div class="kpi-box ${k.cls}">
+              <div class="kpi-label">${escapeHtml(k.label)}</div>
+              <div class="kpi-value">${k.value}</div>
+              ${k.sub ? `<div class="kpi-sub">${escapeHtml(k.sub)}</div>` : ''}
+            </div>
+          `).join('');
+        } else {
+          kpiGrid.classList.add('hidden');
+        }
+
+        // Subjects Table
+        const subjects = Array.isArray(st.subjects) ? st.subjects.filter(s => s && s.name) : [];
+        const subjectsBlock = document.getElementById('resSubjectsBlock');
+        if (subjects.length) {
+          const hasAnyMax = subjects.some(s => s.max !== null && s.max !== undefined && s.max !== '');
+          document.getElementById('maxColHeader').classList.toggle('hidden', !hasAnyMax);
+
+          document.getElementById('resSubjectsBody').innerHTML = subjects.map(s => {
+            const scoreStr = s.score !== null && s.score !== undefined && s.score !== ''
+              ? escapeHtml(typeof s.score === 'number' ? roundNum(s.score) : s.score)
+              : '—';
+            const maxStr = s.max !== null && s.max !== undefined && s.max !== ''
+              ? escapeHtml(typeof s.max === 'number' ? roundNum(s.max) : s.max)
+              : '—';
+            return `
+              <tr>
+                <td><strong>${escapeHtml(s.name)}</strong></td>
+                <td class="num-cell"><strong>${scoreStr}</strong></td>
+                ${hasAnyMax ? `<td class="num-cell">${maxStr}</td>` : ''}
+              </tr>
+            `;
+          }).join('');
+          subjectsBlock.classList.remove('hidden');
+        } else {
+          subjectsBlock.classList.add('hidden');
+        }
+
+        // Notes
+        const notesBox = document.getElementById('resNotesBox');
+        if (st.notes && String(st.notes).trim()) {
+          notesBox.innerHTML = `<strong>ملاحظات:</strong> ${escapeHtml(st.notes)}`;
+          notesBox.classList.remove('hidden');
+        } else {
+          notesBox.classList.add('hidden');
+        }
+
+        const resultSec = document.getElementById('resultSection');
+        resultSec.classList.remove('hidden');
+        resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('newSearchBtn').addEventListener('click', () => {
+        document.getElementById('resultSection').classList.add('hidden');
+        document.getElementById('seatInput').value = '';
+        document.getElementById('seatInput').focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('printResultBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      /* ========= 7. HIDDEN 7-TAP ADMIN TRIGGER ========= */
+      document.getElementById('schoolNameTrigger').addEventListener('click', () => {
+        tapCount += 1;
+        clearTimeout(tapTimer);
+        if (tapCount >= 7) {
+          tapCount = 0;
+          openLoginModal();
+          return;
+        }
+        tapTimer = setTimeout(() => { tapCount = 0; }, 3500);
+      });
+
+      function openLoginModal() {
+        hideAlert('loginAlert');
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+      }
+
+      function closeLoginModal() {
+        document.getElementById('adminLoginModal').classList.add('hidden');
+      }
+
+      document.getElementById('closeLoginModal').addEventListener('click', closeLoginModal);
+      document.getElementById('adminLoginModal').addEventListener('click', (e) => {
+        if (e.target.id === 'adminLoginModal') closeLoginModal();
+      });
+
+      // Toggle Password Visibility
+      document.querySelectorAll('.toggle-pw').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          input.type = input.type === 'password' ? 'text' : 'password';
+        });
+      });
+
+      // Admin Login Submit
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert('loginAlert');
+        const entered = document.getElementById('adminPasswordInput').value;
+        const btn = document.getElementById('loginSubmitBtn');
+        btn.disabled = true;
+
+        try {
+          if (db) {
+            try {
+              const doc = await db.collection('settings').doc('config').get();
+              if (doc.exists) {
+                appSettings = { ...DEFAULT_SETTINGS, ...doc.data() };
+                applySettingsToUI();
+              }
+              setConnStatus(true, 'متصل بالسحابة');
+            } catch (err) {
+              console.warn('Settings check failed during login:', err);
+              setConnStatus(false, 'تحقق من Rules');
+            }
+          }
+
+          const storedHash = appSettings.adminPasswordHash || DEFAULT_PASSWORD_HASH;
+          const enteredHash = sha256(entered);
+
+          if (enteredHash !== storedHash) {
+            showAlert('loginAlert', 'كلمة المرور غير صحيحة. يُرجى المحاولة مرة أخرى.', 'danger');
+            return;
+          }
+
+          closeLoginModal();
+          openAdminPanel();
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ========= 8. ADMIN PANEL LOGIC ========= */
+      function openAdminPanel() {
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        fillSettingsForm();
+        loadAllStudents();
+      }
+
+      function closeAdminPanel() {
+        document.getElementById('adminPanel').classList.add('hidden');
+        document.body.style.overflow = '';
+        applySettingsToUI();
+      }
+
+      document.getElementById('exitAdminBtn').addEventListener('click', closeAdminPanel);
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+        });
+      });
+
+      // Load Students
+      async function loadAllStudents() {
+        const loading = document.getElementById('adminTableLoading');
+        const tableWrap = document.getElementById('adminTableContainer');
+        const empty = document.getElementById('adminEmptyState');
+        const pag = document.getElementById('adminPagination');
+
+        loading.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+        empty.classList.add('hidden');
+        pag.classList.add('hidden');
+
+        if (!db) {
+          loading.classList.add('hidden');
+          empty.classList.remove('hidden');
+          showAlert('uploadAlert', 'تعذّر تهيئة Firebase. تأكد من الاتصال بالإنترنت.', 'danger');
+          return;
+        }
+
+        try {
+          const snap = await db.collection('students').get();
+          allStudents = [];
+          snap.forEach(doc => allStudents.push({ ...doc.data(), seatNumber: doc.data().seatNumber || doc.id }));
+          allStudents.sort((a, b) => {
+            const na = Number(a.seatNumber);
+            const nb = Number(b.seatNumber);
+            if (!isNaN(na) && !isNaN(nb)) return na - nb;
+            return String(a.seatNumber).localeCompare(String(b.seatNumber), 'ar');
+          });
+          setConnStatus(true, 'متصل بالسحابة');
+          updateAdminStats();
+          populateGradeFilter();
+          applyAdminFilter();
+        } catch (err) {
+          console.error('Load students error:', err);
+          setConnStatus(false, 'خطأ في الوصول');
+          showAlert('uploadAlert', formatFirestoreError(err), 'danger');
+          empty.classList.remove('hidden');
+        } finally {
+          loading.classList.add('hidden');
+        }
+      }
+
+      function updateAdminStats() {
+        document.getElementById('statTotal').textContent = allStudents.length.toLocaleString('ar-EG');
+        const withStatus = allStudents.filter(s => s.status && String(s.status).trim());
+        if (withStatus.length > 0) {
+          const passed = withStatus.filter(s => getStatusBadgeClass(s.status) === 'status-pass').length;
+          const rate = ((passed / withStatus.length) * 100).toFixed(1);
+          document.getElementById('statPassRate').textContent = `${rate}%`;
+        } else {
+          document.getElementById('statPassRate').textContent = '—';
+        }
+      }
+
+      function populateGradeFilter() {
+        const select = document.getElementById('adminGradeFilter');
+        const prev = select.value;
+        const grades = [...new Set(allStudents.map(s => (s.grade || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+        select.innerHTML = '<option value="">كل الصفوف / الشعب</option>' +
+          grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+        if (grades.includes(prev)) select.value = prev;
+      }
+
+      function applyAdminFilter() {
+        const q = normalizeDigits(document.getElementById('adminSearchInput').value).toLowerCase();
+        const grade = document.getElementById('adminGradeFilter').value;
+
+        filteredStudents = allStudents.filter(s => {
+          if (grade && (s.grade || '').trim() !== grade) return false;
+          if (!q) return true;
+          return String(s.seatNumber || '').toLowerCase().includes(q) ||
+                 String(s.name || '').toLowerCase().includes(q);
+        });
+        currentPage = 1;
+        renderAdminTable();
+      }
+
+      document.getElementById('adminSearchInput').addEventListener('input', applyAdminFilter);
+      document.getElementById('adminGradeFilter').addEventListener('change', applyAdminFilter);
+      document.getElementById('refreshStudentsBtn').addEventListener('click', loadAllStudents);
+
+      function renderAdminTable() {
+        const tableWrap = document.getElementById('adminTableContainer');
+        const empty = document.getElementById('adminEmptyState');
+        const body = document.getElementById('adminStudentsBody');
+        const pag = document.getElementById('adminPagination');
+
+        if (filteredStudents.length === 0) {
+          tableWrap.classList.add('hidden');
+          pag.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+
+        const totalPages = Math.ceil(filteredStudents.length / PAGE_SIZE);
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filteredStudents.slice(start, start + PAGE_SIZE);
+
+        body.innerHTML = pageItems.map(s => {
+          const totalText = (s.total !== null && s.total !== undefined && s.total !== '')
+            ? (roundNum(Number(s.total)) || escapeHtml(s.total)) + (s.maxTotal ? ` / ${roundNum(Number(s.maxTotal))}` : '')
+            : '—';
+          const pctNum = parseNumeric(s.percentage);
+          const pctText = pctNum !== null ? `${roundNum(pctNum)}%` : '—';
+          const statusHtml = s.status
+            ? `<span class="status-badge ${getStatusBadgeClass(s.status)}" style="font-size:0.8rem;padding:0.18rem 0.65rem;">${escapeHtml(s.status)}</span>`
+            : '—';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(s.seatNumber)}</strong></td>
+              <td>${escapeHtml(s.name || '—')}</td>
+              <td>${escapeHtml(s.grade || '—')}</td>
+              <td class="num-cell">${totalText}</td>
+              <td class="num-cell">${pctText}</td>
+              <td class="num-cell">${statusHtml}</td>
+              <td class="num-cell" style="white-space: nowrap;">
+                <button type="button" class="btn btn-secondary btn-sm edit-st-btn" data-seat="${escapeHtml(s.seatNumber)}">تعديل</button>
+                <button type="button" class="btn btn-danger btn-sm del-st-btn" data-seat="${escapeHtml(s.seatNumber)}">حذف</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        body.querySelectorAll('.edit-st-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const st = allStudents.find(x => x.seatNumber === b.dataset.seat);
+            if (st) openStudentModal(st);
+          });
+        });
+
+        body.querySelectorAll('.del-st-btn').forEach(b => {
+          b.addEventListener('click', () => deleteSingleStudent(b.dataset.seat));
+        });
+
+        if (totalPages > 1) {
+          pag.classList.remove('hidden');
+          pag.innerHTML = `
+            <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn" ${currentPage <= 1 ? 'disabled' : ''}>السابق</button>
+            <span class="page-info">صفحة ${currentPage} من ${totalPages} (${filteredStudents.length} طالب)</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn" ${currentPage >= totalPages ? 'disabled' : ''}>التالي</button>
+          `;
+          document.getElementById('prevPageBtn').addEventListener('click', () => { currentPage--; renderAdminTable(); });
+          document.getElementById('nextPageBtn').addEventListener('click', () => { currentPage++; renderAdminTable(); });
+        } else {
+          pag.classList.add('hidden');
+        }
+      }
+
+      async function deleteSingleStudent(seat) {
+        if (!confirm(`هل أنت متأكد من حذف نتيجة الطالب صاحب رقم الجلوس (${seat}) نهائياً؟`)) return;
+        try {
+          await db.collection('students').doc(seat).delete();
+          allStudents = allStudents.filter(s => s.seatNumber !== seat);
+          updateAdminStats();
+          populateGradeFilter();
+          applyAdminFilter();
+          showToast('تم حذف الطالب بنجاح.', 'success');
+        } catch (err) {
+          showToast(formatFirestoreError(err), 'error');
+        }
+      }
+
+      document.getElementById('clearAllBtn').addEventListener('click', async () => {
+        if (allStudents.length === 0) {
+          showToast('لا توجد بيانات لحذفها.', '');
+          return;
+        }
+        const confirmText = prompt(`تحذير: سيتم حذف (${allStudents.length}) طالب نهائياً من قاعدة البيانات!\nللتأكيد، اكتب كلمة: حذف`);
+        if (confirmText !== 'حذف') return;
+
+        const progBox = document.getElementById('uploadProgressBox');
+        const progText = document.getElementById('uploadProgressText');
+        const progPct = document.getElementById('uploadProgressPct');
+        const progBar = document.getElementById('uploadProgressBar');
+        progBox.classList.remove('hidden');
+
+        try {
+          const total = allStudents.length;
+          const CHUNK = 400;
+          for (let i = 0; i < total; i += CHUNK) {
+            const batch = db.batch();
+            const slice = allStudents.slice(i, i + CHUNK);
+            slice.forEach(s => batch.delete(db.collection('students').doc(s.seatNumber)));
+            await batch.commit();
+            const done = Math.min(i + CHUNK, total);
+            const pct = Math.round((done / total) * 100);
+            progText.textContent = `جاري حذف ${done} من ${total} طالب...`;
+            progPct.textContent = `${pct}%`;
+            progBar.style.width = `${pct}%`;
+          }
+          allStudents = [];
+          updateAdminStats();
+          populateGradeFilter();
+          applyAdminFilter();
+          showToast('تم حذف جميع النتائج بنجاح.', 'success');
+        } catch (err) {
+          showAlert('uploadAlert', formatFirestoreError(err), 'danger');
+        } finally {
+          setTimeout(() => progBox.classList.add('hidden'), 1200);
+        }
+      });
+
+      /* ========= 9. ADD / EDIT STUDENT MODAL ========= */
+      function addSubjectRow(name = '', score = '', max = '') {
+        const container = document.getElementById('subjectsEditor');
+        const row = document.createElement('div');
+        row.className = 'subject-row';
+        row.innerHTML = `
+          <input type="text" class="form-control subj-name" placeholder="اسم المادة" value="${escapeHtml(name)}" />
+          <input type="text" class="form-control subj-score" placeholder="الدرجة" value="${escapeHtml(score)}" />
+          <input type="text" class="form-control subj-max" placeholder="العظمى (اختياري)" value="${escapeHtml(max)}" />
+          <button type="button" class="btn btn-danger btn-sm remove-subj-btn" aria-label="حذف المادة">&times;</button>
+        `;
+        row.querySelector('.remove-subj-btn').addEventListener('click', () => row.remove());
+        container.appendChild(row);
+      }
+
+      function openStudentModal(student = null) {
+        const isEdit = Boolean(student);
+        document.getElementById('studentModalTitle').textContent = isEdit ? `تعديل بيانات الطالب (${student.seatNumber})` : 'إضافة طالب جديد';
+        document.getElementById('stOriginalSeat').value = isEdit ? student.seatNumber : '';
+        document.getElementById('stSeat').value = isEdit ? student.seatNumber : '';
+        document.getElementById('stName').value = isEdit ? (student.name || '') : '';
+        document.getElementById('stGrade').value = isEdit ? (student.grade || '') : '';
+        document.getElementById('stClass').value = isEdit ? (student.className || '') : '';
+        document.getElementById('stTotal').value = isEdit && student.total !== null && student.total !== undefined ? student.total : '';
+        document.getElementById('stMaxTotal').value = isEdit && student.maxTotal !== null && student.maxTotal !== undefined ? student.maxTotal : '';
+        document.getElementById('stPercentage').value = isEdit && student.percentage !== null && student.percentage !== undefined ? student.percentage : '';
+        document.getElementById('stStatus').value = isEdit ? (student.status || '') : '';
+        document.getElementById('stNotes').value = isEdit ? (student.notes || '') : '';
+
+        const editor = document.getElementById('subjectsEditor');
+        editor.innerHTML = '';
+        if (isEdit && Array.isArray(student.subjects) && student.subjects.length) {
+          student.subjects.forEach(s => addSubjectRow(s.name, s.score ?? '', s.max ?? ''));
+        } else {
+          addSubjectRow('', '', '');
+        }
+        document.getElementById('studentModal').classList.remove('hidden');
+      }
+
+      function closeStudentModal() {
+        document.getElementById('studentModal').classList.add('hidden');
+      }
+
+      document.getElementById('addStudentBtn').addEventListener('click', () => openStudentModal(null));
+      document.getElementById('closeStudentModal').addEventListener('click', closeStudentModal);
+      document.getElementById('cancelStudentModal').addEventListener('click', closeStudentModal);
+      document.getElementById('addSubjectRowBtn').addEventListener('click', () => addSubjectRow('', '', ''));
+
+      document.getElementById('autoCalcBtn').addEventListener('click', () => {
+        let sum = 0;
+        let maxSum = 0;
+        let hasScore = false;
+        let hasMax = false;
+        document.querySelectorAll('#subjectsEditor .subject-row').forEach(row => {
+          const sc = parseNumeric(row.querySelector('.subj-score').value);
+          const mx = parseNumeric(row.querySelector('.subj-max').value);
+          if (sc !== null) { sum += sc; hasScore = true; }
+          if (mx !== null) { maxSum += mx; hasMax = true; }
+        });
+        if (hasScore) document.getElementById('stTotal').value = roundNum(sum);
+        if (hasMax && maxSum > 0) {
+          document.getElementById('stMaxTotal').value = roundNum(maxSum);
+          if (hasScore) {
+            document.getElementById('stPercentage').value = roundNum((sum / maxSum) * 100);
+          }
+        }
+      });
+
+      document.getElementById('studentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const origSeat = document.getElementById('stOriginalSeat').value;
+        const seatNumber = normalizeSeatId(document.getElementById('stSeat').value);
+        const name = document.getElementById('stName').value.trim();
+
+        if (!seatNumber || !name) {
+          showToast('رقم الجلوس واسم الطالب مطلوبان.', 'error');
+          return;
+        }
+
+        const subjects = [];
+        document.querySelectorAll('#subjectsEditor .subject-row').forEach(row => {
+          const sn = row.querySelector('.subj-name').value.trim();
+          const scRaw = row.querySelector('.subj-score').value.trim();
+          const mxRaw = row.querySelector('.subj-max').value.trim();
+          if (!sn) return;
+          const scNum = parseNumeric(scRaw);
+          const mxNum = parseNumeric(mxRaw);
+          subjects.push({
+            name: sn,
+            score: scNum !== null ? scNum : scRaw,
+            max: mxNum !== null ? mxNum : (mxRaw || null)
+          });
+        });
+
+        const studentDoc = sanitizeForFirestore({
+          seatNumber,
+          name,
+          grade: document.getElementById('stGrade').value.trim(),
+          className: document.getElementById('stClass').value.trim(),
+          total: parseNumeric(document.getElementById('stTotal').value),
+          maxTotal: parseNumeric(document.getElementById('stMaxTotal').value),
+          percentage: parseNumeric(document.getElementById('stPercentage').value),
+          status: document.getElementById('stStatus').value.trim(),
+          notes: document.getElementById('stNotes').value.trim(),
+          subjects,
+          updatedAt: new Date().toISOString()
+        });
+
+        const btn = document.getElementById('saveStudentBtn');
+        btn.disabled = true;
+        try {
+          await db.collection('students').doc(seatNumber).set(studentDoc);
+          if (origSeat && origSeat !== seatNumber) {
+            await db.collection('students').doc(origSeat).delete();
+            allStudents = allStudents.filter(s => s.seatNumber !== origSeat);
+          }
+          const idx = allStudents.findIndex(s => s.seatNumber === seatNumber);
+          if (idx >= 0) allStudents[idx] = studentDoc;
+          else allStudents.push(studentDoc);
+
+          allStudents.sort((a, b) => {
+            const na = Number(a.seatNumber), nb = Number(b.seatNumber);
+            if (!isNaN(na) && !isNaN(nb)) return na - nb;
+            return String(a.seatNumber).localeCompare(String(b.seatNumber), 'ar');
+          });
+          updateAdminStats();
+          populateGradeFilter();
+          applyAdminFilter();
+          closeStudentModal();
+          showToast('تم حفظ بيانات الطالب ومزامنتها بنجاح.', 'success');
+        } catch (err) {
+          showToast(formatFirestoreError(err), 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ========= 10. EXCEL IMPORT, PREVIEW, TEMPLATE & EXPORT ========= */
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('excelFileInput');
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleExcelFile(e.dataTransfer.files[0]);
+        }
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleExcelFile(e.target.files[0]);
+          fileInput.value = '';
+        }
+      });
+
+      function cleanHeaderKey(h) {
+        return normalizeDigits(String(h || '')).replace(/\s+/g, ' ').trim();
+      }
+
+      function detectColumnRole(header) {
+        const raw = cleanHeaderKey(header);
+        const low = raw.toLowerCase();
+        const plain = low.replace(/[\(\[\{].*?[\)\]\}]/g, '').trim();
+
+        if (/^(رقم الجلوس|الجلوس|رقم الطالب|seat ?number|seat ?no|seat|roll ?no)$/.test(plain)) return 'seat';
+        if (/^(الاسم|الإسم|اسم الطالب|الاسم الرباعي|الاسم الثلاثي|name|student ?name)$/.test(plain)) return 'name';
+        if (/^(الصف|الصف الدراسي|الشعبة|الشعبه|التخصص|المجموعة|المجموعه|grade|track|stream)$/.test(plain)) return 'grade';
+        if (/^(الفصل|اللجنة|اللجنه|class|classroom|committee)$/.test(plain)) return 'className';
+        if (/^(المجموع النهائي|النهاية العظمى|المجموع الكلي من|النهائي|max ?total|maxtotal|out ?of)$/.test(plain)) return 'maxTotal';
+        if (/^(المجموع|المجموع الكلي|الإجمالي|الاجمالي|إجمالي الدرجات|اجمالي الدرجات|total|sum|score)$/.test(plain)) return 'total';
+        if (/^(النسبة|النسبه|النسبة المئوية|النسبه المئويه|المئوية|المئويه|percentage|percent|%)$/.test(plain)) return 'percentage';
+        if (/^(الحالة|الحاله|النتيجة|النتيجه|التقدير|status|result|remarks?)$/.test(plain)) return 'status';
+        if (/^(ملاحظات|ملاحظة|ملاحظه|notes?|comment)$/.test(plain)) return 'notes';
+        if (/^(م|مسلسل|#|no\.?|id)$/i.test(plain)) return 'ignore';
+        return 'subject';
+      }
+
+      function parseSubjectHeader(header) {
+        const h = cleanHeaderKey(header);
+        const m = h.match(/^(.*?)\s*[\(\[]\s*([0-9٠-٩.]+)\s*[\)\]]\s*$/);
+        if (m) {
+          return { name: m[1].trim(), max: parseNumeric(m[2]) };
+        }
+        return { name: h, max: null };
+      }
+
+      function handleExcelFile(file) {
+        hideAlert('uploadAlert');
+        if (typeof XLSX === 'undefined') {
+          showAlert('uploadAlert', 'مكتبة قراءة الإكسل لم تُحمّل. تأكد من اتصالك بالإنترنت ثم أعد تحميل الصفحة.', 'danger');
+          return;
+        }
+        pendingUploadMode = document.querySelector('input[name="uploadMode"]:checked').value;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+            if (!rows.length) {
+              showAlert('uploadAlert', 'الملف المختار فارغ ولا يحتوي على صفوف بيانات.', 'warning');
+              return;
+            }
+
+            const headers = Object.keys(rows[0]).filter(h => !/^__EMPTY/.test(h) && cleanHeaderKey(h) !== '');
+            const mapping = headers.map(h => ({ raw: h, role: detectColumnRole(h) }));
+
+            const seatCol = mapping.find(m => m.role === 'seat');
+            const nameCol = mapping.find(m => m.role === 'name');
+
+            if (!seatCol) {
+              showAlert('uploadAlert', 'لم يتم العثور على عمود «رقم الجلوس» في الصف الأول من ملف الإكسل. تأكد من كتابة اسم العمود بوضوح.', 'danger');
+              return;
+            }
+
+            const subjectCols = mapping.filter(m => m.role === 'subject').map(m => ({
+              raw: m.raw,
+              ...parseSubjectHeader(m.raw)
+            }));
+
+            const parsed = [];
+            let skipped = 0;
+
+            rows.forEach(row => {
+              const seatId = normalizeSeatId(row[seatCol.raw]);
+              if (!seatId) { skipped++; return; }
+
+              const student = {
+                seatNumber: seatId,
+                name: nameCol ? String(row[nameCol.raw] || '').trim() : '',
+                grade: '',
+                className: '',
+                total: null,
+                maxTotal: null,
+                percentage: null,
+                status: '',
+                notes: '',
+                subjects: [],
+                updatedAt: new Date().toISOString()
+              };
+
+              mapping.forEach(m => {
+                if (m.role === 'grade') student.grade = student.grade ? `${student.grade} - ${String(row[m.raw]).trim()}` : String(row[m.raw] || '').trim();
+                else if (m.role === 'className') student.className = String(row[m.raw] || '').trim();
+                else if (m.role === 'total') student.total = parseNumeric(row[m.raw]);
+                else if (m.role === 'maxTotal') student.maxTotal = parseNumeric(row[m.raw]);
+                else if (m.role === 'percentage') {
+                  const rawVal = row[m.raw];
+                  let p = parseNumeric(rawVal);
+                  if (p !== null && typeof rawVal === 'number' && p > 0 && p <= 1 && !String(rawVal).includes('%')) {
+                    p = Number((p * 100).toFixed(2));
+                  }
+                  student.percentage = p;
+                }
+                else if (m.role === 'status') student.status = String(row[m.raw] || '').trim();
+                else if (m.role === 'notes') student.notes = String(row[m.raw] || '').trim();
+              });
+
+              let subjSum = 0;
+              let subjHasScore = false;
+              let subjMaxSum = 0;
+              let subjHasMax = false;
+
+              subjectCols.forEach(sc => {
+                const rawCell = row[sc.raw];
+                if (rawCell === '' || rawCell === null || rawCell === undefined) return;
+                const num = parseNumeric(rawCell);
+                if (num !== null) { subjSum += num; subjHasScore = true; }
+                if (sc.max !== null) { subjMaxSum += sc.max; subjHasMax = true; }
+                student.subjects.push({
+                  name: sc.name,
+                  score: num !== null ? num : String(rawCell).trim(),
+                  max: sc.max
+                });
+              });
+
+              if (student.total === null && subjHasScore) student.total = Number(subjSum.toFixed(2));
+              if (student.maxTotal === null && subjHasMax) student.maxTotal = Number(subjMaxSum.toFixed(2));
+              if (student.percentage === null && student.total !== null && student.maxTotal && student.maxTotal > 0) {
+                student.percentage = Number(((student.total / student.maxTotal) * 100).toFixed(2));
+              }
+
+              parsed.push(sanitizeForFirestore(student));
+            });
+
+            if (!parsed.length) {
+              showAlert('uploadAlert', 'لم يتم العثور على صفوف صالحة تحتوي على رقم جلوس.', 'warning');
+              return;
+            }
+
+            // Deduplicate by seatNumber (keep last row)
+            const map = new Map();
+            parsed.forEach(p => map.set(p.seatNumber, p));
+            pendingUploadStudents = Array.from(map.values());
+
+            showPreviewModal(pendingUploadStudents, subjectCols.map(c => c.name), skipped, pendingUploadMode);
+          } catch (err) {
+            console.error('Excel parse error:', err);
+            showAlert('uploadAlert', 'حدث خطأ أثناء قراءة الملف. تأكد أنه ملف Excel أو CSV سليم.', 'danger');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function showPreviewModal(students, subjectNames, skipped, mode) {
+        const modeLabel = mode === 'replace'
+          ? '<strong style="color:var(--danger)">استبدال جميع النتائج السابقة بالكامل</strong>'
+          : '<strong style="color:var(--accent-dark)">دمج وتحديث النتائج الحالية</strong>';
+
+        document.getElementById('previewSummary').innerHTML = `
+          <p>عدد الطلاب الجاهزين للرفع: <strong>${students.length}</strong> طالب ${skipped ? `(تم تخطي ${skipped} صف فارغ)` : ''}</p>
+          <p>وضع الرفع: ${modeLabel}</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);">المواد المكتشفة (${subjectNames.length}): ${subjectNames.length ? escapeHtml(subjectNames.join('، ')) : 'لا توجد أعمدة مواد منفصلة'}</p>
+        `;
+
+        const sample = students.slice(0, 5);
+        document.getElementById('previewTable').innerHTML = `
+          <thead>
+            <tr>
+              <th>رقم الجلوس</th>
+              <th>الاسم</th>
+              <th>الصف</th>
+              <th class="num-cell">عدد المواد</th>
+              <th class="num-cell">المجموع</th>
+              <th class="num-cell">النسبة</th>
+              <th class="num-cell">الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sample.map(s => `
+              <tr>
+                <td>${escapeHtml(s.seatNumber)}</td>
+                <td>${escapeHtml(s.name || '—')}</td>
+                <td>${escapeHtml(s.grade || '—')}</td>
+                <td class="num-cell">${s.subjects.length}</td>
+                <td class="num-cell">${s.total !== null ? roundNum(s.total) : '—'}</td>
+                <td class="num-cell">${s.percentage !== null ? roundNum(s.percentage) + '%' : '—'}</td>
+                <td class="num-cell">${escapeHtml(s.status || '—')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        `;
+
+        const warn = document.getElementById('previewWarning');
+        if (mode === 'replace' && allStudents.length > 0) {
+          warn.textContent = `تنبيه: سيتم حذف ${allStudents.length} طالب مسجلين حالياً واستبدالهم بالملف الجديد.`;
+          warn.classList.remove('hidden');
+        } else {
+          warn.classList.add('hidden');
+        }
+
+        document.getElementById('previewModal').classList.remove('hidden');
+      }
+
+      function closePreviewModal() {
+        document.getElementById('previewModal').classList.add('hidden');
+      }
+
+      document.getElementById('closePreviewModal').addEventListener('click', closePreviewModal);
+      document.getElementById('cancelPreviewBtn').addEventListener('click', closePreviewModal);
+
+      document.getElementById('confirmUploadBtn').addEventListener('click', async () => {
+        if (!pendingUploadStudents.length) return;
+        closePreviewModal();
+
+        const progBox = document.getElementById('uploadProgressBox');
+        const progText = document.getElementById('uploadProgressText');
+        const progPct = document.getElementById('uploadProgressPct');
+        const progBar = document.getElementById('uploadProgressBar');
+        progBox.classList.remove('hidden');
+        progBar.style.width = '0%';
+        hideAlert('uploadAlert');
+
+        try {
+          const CHUNK = 400;
+
+          if (pendingUploadMode === 'replace' && allStudents.length > 0) {
+            const toDelete = allStudents.length;
+            for (let i = 0; i < toDelete; i += CHUNK) {
+              const batch = db.batch();
+              allStudents.slice(i, i + CHUNK).forEach(s => {
+                batch.delete(db.collection('students').doc(s.seatNumber));
+              });
+              await batch.commit();
+              const d = Math.min(i + CHUNK, toDelete);
+              progText.textContent = `جاري مسح البيانات السابقة (${d} / ${toDelete})...`;
+              progPct.textContent = `${Math.round((d / toDelete) * 30)}%`;
+              progBar.style.width = `${Math.round((d / toDelete) * 30)}%`;
+            }
+          }
+
+          const total = pendingUploadStudents.length;
+          const basePct = (pendingUploadMode === 'replace' && allStudents.length > 0) ? 30 : 0;
+          const spanPct = 100 - basePct;
+
+          for (let i = 0; i < total; i += CHUNK) {
+            const batch = db.batch();
+            const slice = pendingUploadStudents.slice(i, i + CHUNK);
+            slice.forEach(st => {
+              batch.set(db.collection('students').doc(st.seatNumber), st);
+            });
+            await batch.commit();
+            const done = Math.min(i + CHUNK, total);
+            const pct = Math.round(basePct + (done / total) * spanPct);
+            progText.textContent = `جاري رفع ${done} من ${total} طالب إلى قاعدة البيانات...`;
+            progPct.textContent = `${pct}%`;
+            progBar.style.width = `${pct}%`;
+          }
+
+          showAlert('uploadAlert', `تم رفع وحفظ نتيجة (${total}) طالب بنجاح! النتائج ظاهرة للطلاب الآن على جميع الأجهزة.`, 'success');
+          showToast(`تم رفع ${total} طالب بنجاح.`, 'success');
+          pendingUploadStudents = [];
+          await loadAllStudents();
+        } catch (err) {
+          console.error('Batch upload error:', err);
+          showAlert('uploadAlert', formatFirestoreError(err), 'danger');
+        } finally {
+          setTimeout(() => progBox.classList.add('hidden'), 1500);
+        }
+      });
+
+      // Download Blank Excel Template (No fake data!)
+      document.getElementById('downloadTemplateBtn').addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') {
+          showToast('مكتبة الإكسل غير محمّلة.', 'error');
+          return;
+        }
+        const headers = [[
+          'رقم الجلوس',
+          'الاسم',
+          'الصف',
+          'الفصل',
+          'اللغة العربية (80)',
+          'اللغة الإنجليزية (60)',
+          'اللغة الثانية (40)',
+          'الرياضيات (60)',
+          'الفيزياء (60)',
+          'الكيمياء (60)',
+          'الأحياء (60)',
+          'التاريخ (60)',
+          'الجغرافيا (60)',
+          'المجموع الكلي',
+          'النسبة المئوية',
+          'الحالة',
+          'ملاحظات'
+        ]];
+        const ws = XLSX.utils.aoa_to_sheet(headers);
+        ws['!cols'] = headers[0].map(() => ({ wch: 20 }));
+        const wb = XLSX.utils.book_new();
+        wb.Workbook = { Views: [{ RTL: true }] };
+        XLSX.utils.book_append_sheet(wb, ws, 'النتائج');
+        XLSX.writeFile(wb, 'نموذج-نتائج-غرب-تيرة.xlsx');
+      });
+
+      // Export Existing Students to Excel
+      document.getElementById('exportExcelBtn').addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') {
+          showToast('مكتبة الإكسل غير محمّلة.', 'error');
+          return;
+        }
+        if (!allStudents.length) {
+          showToast('لا توجد بيانات لتصديرها.', '');
+          return;
+        }
+        const subjMap = new Map();
+        allStudents.forEach(s => {
+          (s.subjects || []).forEach(sub => {
+            if (sub.name && !subjMap.has(sub.name)) subjMap.set(sub.name, sub.max || null);
+          });
+        });
+        const subjEntries = Array.from(subjMap.entries());
+        const rows = allStudents.map(s => {
+          const obj = {
+            'رقم الجلوس': s.seatNumber,
+            'الاسم': s.name || '',
+            'الصف': s.grade || '',
+            'الفصل': s.className || ''
+          };
+          subjEntries.forEach(([name, max]) => {
+            const key = max ? `${name} (${max})` : name;
+            const found = (s.subjects || []).find(x => x.name === name);
+            obj[key] = found ? found.score : '';
+          });
+          obj['المجموع الكلي'] = s.total ?? '';
+          obj['النهاية العظمى'] = s.maxTotal ?? '';
+          obj['النسبة المئوية'] = s.percentage ?? '';
+          obj['الحالة'] = s.status || '';
+          obj['ملاحظات'] = s.notes || '';
+          return obj;
+        });
+        const ws = XLSX.utils.json_to_sheet(rows);
+        const wb = XLSX.utils.book_new();
+        wb.Workbook = { Views: [{ RTL: true }] };
+        XLSX.utils.book_append_sheet(wb, ws, 'النتائج');
+        XLSX.writeFile(wb, 'نسخة-احتياطية-نتائج-المدرسة.xlsx');
+      });
+
+      /* ========= 11. SAVE SETTINGS ========= */
+      document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert('settingsAlert');
+        const btn = document.getElementById('saveSettingsBtn');
+        btn.disabled = true;
+
+        const updated = sanitizeForFirestore({
+          ...appSettings,
+          schoolName: document.getElementById('setSchoolName').value.trim() || DEFAULT_SETTINGS.schoolName,
+          subtitle: document.getElementById('setSubtitle').value.trim(),
+          examTitle: document.getElementById('setExamTitle').value.trim() || DEFAULT_SETTINGS.examTitle,
+          announcement: document.getElementById('setAnnouncement').value.trim(),
+          disclaimer: document.getElementById('setDisclaimer').value.trim(),
+          published: document.getElementById('setPublished').checked,
+          maintenanceMsg: document.getElementById('setMaintenanceMsg').value.trim() || DEFAULT_SETTINGS.maintenanceMsg,
+          showPercentage: document.getElementById('setShowPercentage').checked,
+          showStatus: document.getElementById('setShowStatus').checked,
+          updatedAt: new Date().toISOString()
+        });
+
+        try {
+          await db.collection('settings').doc('config').set(updated, { merge: true });
+          appSettings = updated;
+          applySettingsToUI();
+          showAlert('settingsAlert', 'تم حفظ الإعدادات ومزامنتها على جميع الأجهزة بنجاح.', 'success');
+          showToast('تم حفظ الإعدادات.', 'success');
+        } catch (err) {
+          showAlert('settingsAlert', formatFirestoreError(err), 'danger');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ========= 12. CHANGE PASSWORD ========= */
+      document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlert('passwordAlert');
+
+        const current = document.getElementById('pwCurrent').value;
+        const nextPw = document.getElementById('pwNew').value;
+        const confirmPw = document.getElementById('pwConfirm').value;
+
+        const storedHash = appSettings.adminPasswordHash || DEFAULT_PASSWORD_HASH;
+        if (sha256(current) !== storedHash) {
+          showAlert('passwordAlert', 'كلمة المرور الحالية غير صحيحة.', 'danger');
+          return;
+        }
+        if (nextPw.length < 4) {
+          showAlert('passwordAlert', 'يجب أن تتكون كلمة المرور الجديدة من 4 أحرف أو أرقام على الأقل.', 'warning');
+          return;
+        }
+        if (nextPw !== confirmPw) {
+          showAlert('passwordAlert', 'كلمتا المرور الجديدتان غير متطابقتين.', 'warning');
+          return;
+        }
+
+        const btn = document.getElementById('savePasswordBtn');
+        btn.disabled = true;
+        const newHash = sha256(nextPw);
+
+        try {
+          await db.collection('settings').doc('config').set({
+            ...appSettings,
+            adminPasswordHash: newHash,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          appSettings.adminPasswordHash = newHash;
+          document.getElementById('changePasswordForm').reset();
+          showAlert('passwordAlert', 'تم تغيير كلمة المرور وحفظها سحابياً بنجاح.', 'success');
+          showToast('تم تحديث كلمة المرور.', 'success');
+        } catch (err) {
+          showAlert('passwordAlert', formatFirestoreError(err), 'danger');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ========= 13. GLOBAL KEYBOARD SHORTCUTS ========= */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('studentModal').classList.contains('hidden')) closeStudentModal();
+          else if (!document.getElementById('previewModal').classList.contains('hidden')) closePreviewModal();
+          else if (!document.getElementById('adminLoginModal').classList.contains('hidden')) closeLoginModal();
+        }
+      });
+
+      /* ========= 14. INIT ========= */
+      loadSettings();
+    })();
+  </script>
+</body>
+</html>
