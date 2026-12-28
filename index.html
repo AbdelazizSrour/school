@@ -2262,7 +2262,7 @@
         <div class="card" style="margin-bottom:1.3rem;">
           <h3 style="color:var(--primary);font-size:1.15rem;margin-bottom:0.4rem;">تغيير كلمة مرور لوحة الإدارة</h3>
           <div class="alert alert-info" style="margin-bottom:1.15rem;">
-            <span><strong>تذكير:</strong> زر لوحة الإدارة مخفي تماماً عن الطلاب. لفتحها اضغط على <strong>اسم المدرسة 7 مرات متتالية</strong>.</span>
+            <span><strong>تذكير:</strong> زر لوحة الإدارة مخفي تماماً عن الطلاب. لفتحها اضغط على <strong>اسم المدرسة مراتين متتاليتين</strong>.</span>
           </div>
 
           <form id="changePasswordForm" style="max-width:480px;">
@@ -3740,7 +3740,7 @@ service cloud.firestore {
       document.getElementById('schoolNameTrigger').addEventListener('click', () => {
         tapCount += 1;
         clearTimeout(tapTimer);
-        if (tapCount >= 7) {
+        if (tapCount >= 2) {
           tapCount = 0;
           hideAlert('loginAlert');
           document.getElementById('adminPasswordInput').value = '';
@@ -3748,7 +3748,7 @@ service cloud.firestore {
           setTimeout(() => document.getElementById('adminPasswordInput').focus(), 80);
           return;
         }
-        tapTimer = setTimeout(() => { tapCount = 0; }, 3500);
+        tapTimer = setTimeout(() => { tapCount = 0; }, 800);
       });
 
       function closeLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); }
