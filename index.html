@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>مدرسة غرب تيرة الثانوية المشتركة | بوابة النتائج الإلكترونية</title>
-  <meta name="description" content="بوابة الاستعلام عن نتيجة امتحانات نصف العام الدراسي 2026/2027 - مدرسة غرب تيرة الثانوية المشتركة - إدارة الحامول التعليمية" />
+  <meta name="description" content="بوابة الاستعلام عن نتيجة الصف الأول الثانوي للعام الدراسي 2025/2026 - مدرسة غرب تيرة الثانوية المشتركة - إدارة الحامول التعليمية" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
 
@@ -1056,6 +1056,802 @@
       margin-bottom: 1rem;
     }
 
+
+    /* ========= SUBJECT BREAKDOWN MATRIX TABLE ========= */
+    .subject-matrix-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .subject-matrix-table thead th.subtotal-col {
+      background: linear-gradient(135deg, #242b63 0%, #16193d 100%);
+      color: #fef3c7;
+      border-right: 2px solid var(--gold);
+    }
+
+    .subject-matrix-table tbody td.subtotal-cell {
+      background: #fefcf3;
+      font-weight: 800;
+      color: var(--primary);
+      border-right: 2px solid #efd078;
+    }
+
+    .subject-matrix-table .cell-max {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-right: 0.2rem;
+    }
+
+    .subject-matrix-table tfoot td {
+      background: linear-gradient(135deg, #fef9e7 0%, #fbf0c4 100%);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1rem;
+      border-top: 2.5px solid var(--gold);
+      padding: 0.9rem 0.95rem;
+    }
+
+
+
+    /* ========= DETAILED SUBJECT CARDS & GRAND TOTAL BANNER ========= */
+    .subjects-cards-block {
+      margin-bottom: 1.4rem;
+    }
+
+    .subjects-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+
+    .subject-detail-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .subject-detail-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .subject-detail-card.card-behavior {
+      border-color: var(--success-border);
+    }
+    .subject-detail-card.card-assessment {
+      border-color: var(--info-border);
+    }
+
+    .subject-detail-head {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 0.72rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2.5px solid var(--gold);
+    }
+
+    .subject-detail-card.card-behavior .subject-detail-head {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      border-bottom-color: #a7f3d0;
+    }
+
+    .subject-detail-card.card-assessment .subject-detail-head {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      border-bottom-color: #bfdbfe;
+    }
+
+    .subject-detail-name {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .subject-detail-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef3c7;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .subject-detail-body {
+      padding: 0.55rem 0.95rem;
+      flex: 1;
+      background: #ffffff;
+    }
+
+    .subject-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.48rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.91rem;
+    }
+
+    .subject-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .subject-detail-row .detail-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .subject-detail-row .detail-val {
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .subject-detail-row .detail-max {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-right: 0.18rem;
+    }
+
+    .subject-detail-footer {
+      background: linear-gradient(135deg, #fef9e7 0%, #fbf0c4 100%);
+      border-top: 2px solid var(--gold);
+      padding: 0.7rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .subject-detail-card.card-behavior .subject-detail-footer {
+      background: #ecfdf5;
+      border-top-color: var(--success-border);
+    }
+
+    .subject-detail-card.card-assessment .subject-detail-footer {
+      background: #eff6ff;
+      border-top-color: var(--info-border);
+    }
+
+    .subject-detail-footer .total-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #713f12;
+    }
+
+    .subject-detail-card.card-behavior .subject-detail-footer .total-label { color: #065f46; }
+    .subject-detail-card.card-assessment .subject-detail-footer .total-label { color: #1e40af; }
+
+    .subject-detail-footer .total-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .subject-detail-footer .total-max {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 0.18rem;
+    }
+
+    /* ========= V7 COLLAPSIBLE SUBJECT CARDS & DETAILS TABLE ========= */
+    .subjects-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .subjects-group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin: 1.15rem 0 0.7rem;
+      padding: 0.45rem 0.85rem;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .subjects-group-title.non-core-group {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-right-color: #64748b;
+      color: #334155;
+    }
+
+    .subjects-group-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.14rem 0.6rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-muted);
+    }
+
+    .toggle-all-details-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-all-details-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .subjects-cards-grid.v7-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .subject-detail-card.card-non-core {
+      border-color: #cbd5e1;
+    }
+
+    .subject-detail-card.card-non-core .subject-detail-head {
+      background: linear-gradient(135deg, #334155 0%, #475569 100%);
+      border-bottom-color: #cbd5e1;
+    }
+
+    .subject-head-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .subject-summary-box {
+      padding: 0.85rem 1rem 0.7rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .subject-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .subject-score-main {
+      display: flex;
+      align-items: baseline;
+      gap: 0.28rem;
+    }
+
+    .subject-score-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .subject-score-max {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .subject-score-bar-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .subject-score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 100%);
+      transition: width 0.35s ease;
+    }
+
+    .subject-score-bar-fill.bar-pass {
+      background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+    }
+
+    .subject-score-bar-fill.bar-warn {
+      background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+    }
+
+    .subject-score-bar-fill.bar-fail {
+      background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+    }
+
+    .subject-mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .subject-mini-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.22rem 0.55rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .subject-mini-chip strong {
+      color: var(--primary-dark);
+    }
+
+    .subject-toggle-wrap {
+      padding: 0 0.95rem 0.8rem;
+      background: #ffffff;
+    }
+
+    .subject-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.85rem;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .subject-toggle-btn:hover {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .subject-toggle-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .subject-toggle-btn .toggle-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.78rem;
+    }
+
+    .subject-toggle-btn[aria-expanded="true"] .toggle-arrow {
+      transform: rotate(180deg);
+    }
+
+    .subject-details-panel {
+      border-top: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 0.75rem 0.85rem 0.85rem;
+    }
+
+    .subject-details-panel.hidden {
+      display: none;
+    }
+
+    .sub-details-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .sub-details-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .sub-details-table th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.46rem 0.48rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .sub-details-table th:first-child {
+      text-align: right;
+    }
+
+    .sub-details-table td {
+      padding: 0.42rem 0.48rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .sub-details-table td:first-child {
+      text-align: right;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .sub-details-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sub-details-table tr.row-section-sep td {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-align: right;
+      padding: 0.32rem 0.55rem;
+    }
+
+    .sub-details-table tr.row-subtotal td {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+
+    .sub-details-table tr.row-term-total td {
+      background: #fef9e7;
+      color: #713f12;
+      font-weight: 800;
+      border-top: 1.5px solid var(--gold);
+    }
+
+    .sub-cell-max {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-right: 0.14rem;
+    }
+
+    .subject-detail-note {
+      margin-top: 0.55rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 7px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .control-template-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    @media (max-width: 680px) {
+      .subjects-cards-grid.v7-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .subject-toggle-wrap,
+      .toggle-all-details-btn {
+        display: none !important;
+      }
+      .subjects-cards-grid.v7-cards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .sub-details-table th {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+      }
+    }
+
+    /* Grand Total Box at the very bottom after all subjects */
+    .grand-total-banner {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--primary-light) 100%);
+      color: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-top: 1.35rem;
+      box-shadow: var(--shadow);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .grand-total-banner-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid rgba(226, 181, 66, 0.3);
+      padding-bottom: 0.55rem;
+    }
+
+    .grand-total-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .grand-metric-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+      text-align: center;
+    }
+
+    .grand-metric-box.is-main-total {
+      background: linear-gradient(135deg, rgba(226, 181, 66, 0.24) 0%, rgba(226, 181, 66, 0.12) 100%);
+      border: 1.5px solid var(--gold);
+    }
+
+    .grand-metric-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .grand-metric-box.is-main-total .grand-metric-label {
+      color: #fef3c7;
+    }
+
+    .grand-metric-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .grand-metric-box.is-main-total .grand-metric-value {
+      color: var(--gold);
+    }
+
+    .grand-metric-sub {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-top: 0.18rem;
+    }
+
+    .excel-mirror-details {
+      margin-top: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 0.7rem 0.95rem;
+    }
+
+    .excel-mirror-details summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .excel-mirror-details[open] summary {
+      margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .subjects-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .grand-total-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media print {
+      .subjects-cards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.7rem !important;
+      }
+      .subject-detail-card {
+        box-shadow: none !important;
+        border: 1.5px solid #16193d !important;
+      }
+      .subject-detail-head {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        border-bottom: 1.5px solid #16193d !important;
+      }
+      .subject-detail-cat {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+      }
+      .subject-detail-footer {
+        background: #f8fafc !important;
+        border-top: 1.5px solid #16193d !important;
+      }
+      .subject-detail-footer .total-label,
+      .subject-detail-footer .total-val {
+        color: #000000 !important;
+      }
+      .grand-total-banner {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2px solid #16193d !important;
+        box-shadow: none !important;
+      }
+      .grand-total-banner-title,
+      .grand-metric-label,
+      .grand-metric-value,
+      .grand-metric-sub {
+        color: #000000 !important;
+      }
+      .grand-metric-box {
+        background: #ffffff !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .excel-mirror-details {
+        display: none !important;
+      }
+    }
+
+    /* ========= EXACT EXCEL MIRROR TABLE ========= */
+    .excel-mirror-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .excel-mirror-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.15rem;
+    }
+
+    .excel-mirror-head {
+      background: linear-gradient(135deg, rgba(22, 25, 61, 0.07) 0%, rgba(226, 181, 66, 0.14) 100%);
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .excel-mirror-head strong {
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .excel-mirror-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .excel-mirror-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .exact-excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: max-content;
+    }
+
+    .exact-excel-table thead th {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .exact-excel-table thead tr:nth-child(2) th {
+      background: #242b63;
+      color: #fef3c7;
+      font-size: 0.84rem;
+    }
+
+    .exact-excel-table thead tr:nth-child(3) th {
+      background: #334155;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+    }
+
+    .exact-excel-table tbody td {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 0.78rem 0.8rem;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: 800;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media print {
+      .excel-mirror-scroll { overflow: visible !important; }
+      .exact-excel-table { min-width: 0 !important; width: 100% !important; }
+      .exact-excel-table thead th,
+      .exact-excel-table tbody td {
+        white-space: normal !important;
+        font-size: 0.78rem !important;
+        padding: 0.35rem 0.4rem !important;
+        border: 1px solid #334155 !important;
+      }
+      .exact-excel-table thead tr:nth-child(2) th,
+      .exact-excel-table thead tr:nth-child(3) th {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+      }
+    }
+
     /* ========= PRINT ========= */
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
@@ -1097,7 +1893,7 @@
       <div class="header-subtitle" id="displaySubtitle">وزارة التربية والتعليم والتعليم الفني • إدارة الحامول التعليمية</div>
       <h1 id="schoolNameTrigger">مدرسة غرب تيرة الثانوية المشتركة</h1>
       <div>
-        <span class="exam-badge" id="displayExamTitle">نتيجة امتحانات نصف العام الدراسي 2026/2027</span>
+        <span class="exam-badge" id="displayExamTitle">نتيجة الصف الأول الثانوي للعام الدراسي 2025/2026</span>
       </div>
     </div>
   </header>
@@ -1165,6 +1961,14 @@
 
         <div class="student-meta-grid" id="resMetaGrid"></div>
         <div class="kpi-grid" id="resKpiGrid"></div>
+
+        <div id="resSubjectsCardsBlock" class="subjects-cards-block hidden"></div>
+
+        <div id="resGrandTotalBanner" class="grand-total-banner hidden"></div>
+
+        <div id="resExcelMirrorBlock" class="excel-mirror-block hidden"></div>
+
+        <div id="resMatrixBlock" class="subject-matrix-block hidden"></div>
 
         <div id="resSubjectsBlock" class="hidden">
           <h4 class="section-heading">
@@ -1690,7 +2494,7 @@ service cloud.firestore {
       const DEFAULT_SETTINGS = {
         schoolName: 'مدرسة غرب تيرة الثانوية المشتركة',
         subtitle: 'وزارة التربية والتعليم والتعليم الفني • إدارة الحامول التعليمية',
-        examTitle: 'نتيجة امتحانات نصف العام الدراسي 2026/2027',
+        examTitle: 'نتيجة الصف الأول الثانوي للعام الدراسي 2025/2026',
         announcement: '',
         disclaimer: 'هذا البيان استرشادي للاطلاع الإلكتروني فقط، والمرجع الرسمي هو كشوف النتيجة المعتمدة بالمدرسة.',
         published: true,
@@ -1715,7 +2519,7 @@ service cloud.firestore {
       let currentExcelFileName = '';
       let currentSkippedSheets = [];
       let rawViewMode = 'cards';
-      let previewActiveTab = 'table';
+      let previewActiveTab = 'card';
       let tapCount = 0;
       let tapTimer = null;
 
@@ -1826,14 +2630,37 @@ service cloud.firestore {
         return Number.isFinite(n) ? n : null;
       }
 
-      function roundNum(val) {
-        if (val === null || val === undefined || !Number.isFinite(Number(val))) return '';
-        return Number(Number(val).toFixed(2)).toString();
+      function cleanFloat(val, maxDecimals = 2) {
+        if (val === null || val === undefined || !Number.isFinite(Number(val))) return null;
+        const n = Number(val);
+        // Preserve clean 3-decimal marks (like 87.775, 15.775, 20.25) while rounding repeating decimals (like 53.3333333) to 2 decimals
+        if (maxDecimals >= 3) {
+          const scaled3 = n * 1000;
+          if (Math.abs(scaled3 - Math.round(scaled3)) < 1e-6) {
+            return Number((Math.round(scaled3) / 1000).toFixed(3));
+          }
+        }
+        return Number(n.toFixed(2));
       }
 
-      function formatValue(val) {
+      function roundNum(val, decimals = 2) {
+        if (val === null || val === undefined || !Number.isFinite(Number(val))) return '';
+        const cleaned = cleanFloat(val, decimals);
+        return cleaned === null ? '' : cleaned.toString();
+      }
+
+      function formatValue(val, decimals = 3) {
         if (val === null || val === undefined || val === '') return '—';
-        if (typeof val === 'number' && Number.isFinite(val)) return roundNum(val);
+        if (typeof val === 'number' && Number.isFinite(val)) return roundNum(val, decimals);
+        const s = String(val).trim();
+        return s === '' ? '—' : s;
+      }
+
+      function formatTotalValue(val) {
+        if (val === null || val === undefined || val === '') return '—';
+        if (typeof val === 'number' && Number.isFinite(val)) return Number(val.toFixed(2)).toString();
+        const n = parseNumeric(val);
+        if (n !== null) return Number(n.toFixed(2)).toString();
         return String(val).trim();
       }
 
@@ -1899,9 +2726,10 @@ service cloud.firestore {
       function getStatusBadgeClass(status) {
         const s = normalizeArabic(status);
         if (!s) return 'status-neutral';
+        if (/راسب ضابط/.test(s)) return 'status-warn';
+        if (/^غ$|راسب|اعاده|لم ينجح|غياب|غائب|ضعيف|منقطع|مفصول/.test(s)) return 'status-fail';
         if (/ناجح|ممتاز|امتياز|جيد جدا|جيد|مقبول|مكرم|منتظم|مكتمل|مستوف/.test(s) && !/غير/.test(s)) return 'status-pass';
         if (/دور ثان|ملحق|موقوف|محجوب|انتظار|تحت المراجعه|متوسط|ناقص/.test(s)) return 'status-warn';
-        if (/راسب|اعاده|لم ينجح|غياب|غائب|ضعيف|منقطع|مفصول/.test(s)) return 'status-fail';
         return 'status-neutral';
       }
 
@@ -2185,11 +3013,406 @@ service cloud.firestore {
         }
       });
 
+      function buildDetailedSubjectCards(st) {
+        const cards = [];
+        const usedGroupKeys = new Set();
+        const usedSubjectNames = new Set();
+
+        // 1. Primary source: explicitly grouped subjects (including V7 Control-Sheet exact structured subjects)
+        const subjectGroups = Array.isArray(st.subjectGroups)
+          ? st.subjectGroups.filter(g => g && g.name && (
+              g.detailMode === 'two-term-table' ||
+              g.detailMode === 'manazel-table' ||
+              (Array.isArray(g.items) && g.items.length > 0)
+            ))
+          : [];
+
+        subjectGroups.forEach(g => {
+          const gKey = normalizeArabic(g.name);
+          usedGroupKeys.add(gKey);
+          usedSubjectNames.add(gKey);
+
+          // V7 Structured Control-Sheet Subject (Regular or Manazel) — NEVER re-sums final score!
+          if (g.detailMode === 'two-term-table' || g.detailMode === 'manazel-table') {
+            cards.push({
+              name: g.name,
+              category: 'subject',
+              isCore: g.isCore !== false,
+              sheetType: g.sheetType || (g.detailMode === 'manazel-table' ? 'manazel' : 'regular'),
+              detailMode: g.detailMode,
+              status: g.status || '',
+              termsTotal: g.termsTotal ?? null,
+              termsTotalMax: g.termsTotalMax ?? 200,
+              avgCoursework: g.avgCoursework ?? null,
+              avgCourseworkMax: g.avgCourseworkMax ?? 70,
+              avgWritten: g.avgWritten ?? null,
+              avgWrittenMax: g.avgWrittenMax ?? 30,
+              t1Total: g.t1Total ?? null,
+              t2Total: g.t2Total ?? null,
+              termRows: Array.isArray(g.termRows) ? g.termRows : [],
+              manazelRows: Array.isArray(g.manazelRows) ? g.manazelRows : [],
+              detailNote: g.detailNote || '',
+              details: [],
+              totalItem: {
+                label: g.finalLabel || 'الدرجة النهائية للمادة',
+                value: g.finalScore,
+                max: g.finalMax ?? 100
+              }
+            });
+            return;
+          }
+
+          // Legacy / Generic grouped subject from non-control Excel sheets
+          const details = [];
+          let totalItem = null;
+
+          (g.items || []).forEach(it => {
+            if (!it || it.value === '' || it.value === null || it.value === undefined) return;
+            usedSubjectNames.add(normalizeArabic(`${g.name} - ${it.label}`));
+            usedSubjectNames.add(normalizeArabic(`${g.name} (${it.label})`));
+            usedSubjectNames.add(normalizeArabic(`${g.name} ${it.label}`));
+            if (it.isSubTotal || isSubTotalLabel(it.label)) {
+              totalItem = { label: it.label || 'مجموع المادة', value: it.value, max: it.max ?? null };
+            } else {
+              details.push({ label: it.label || 'الدرجة', value: it.value, max: it.max ?? null });
+            }
+          });
+
+          if (!totalItem && details.length > 1) {
+            let sum = 0, mxSum = 0, anyNum = false, anyMax = false;
+            details.forEach(d => {
+              const sn = parseNumeric(d.value);
+              const mn = parseNumeric(d.max);
+              if (sn !== null) { sum += sn; anyNum = true; }
+              if (mn !== null) { mxSum += mn; anyMax = true; }
+            });
+            if (anyNum) {
+              totalItem = { label: 'مجموع المادة', value: Number(sum.toFixed(2)), max: anyMax ? Number(mxSum.toFixed(2)) : null };
+            }
+          } else if (!totalItem && details.length === 1) {
+            totalItem = { label: details[0].label || 'درجة المادة', value: details[0].value, max: details[0].max ?? null };
+            details.length = 0;
+          }
+
+          if (details.length > 0 || totalItem) {
+            cards.push({
+              name: g.name,
+              category: 'subject',
+              isCore: g.isCore !== false,
+              detailMode: 'generic',
+              status: g.status || '',
+              details,
+              totalItem
+            });
+          }
+        });
+
+        // 2. Secondary source: standalone subjects (or older records whose names contain "المادة - البند")
+        const allSubjects = Array.isArray(st.subjects) ? st.subjects.filter(s => s && s.name) : [];
+        const remaining = allSubjects.filter(s => {
+          if (s.groupName && usedGroupKeys.has(normalizeArabic(s.groupName))) return false;
+          if (usedSubjectNames.has(normalizeArabic(s.name))) return false;
+          return true;
+        });
+
+        const dynamicGroups = new Map();
+        const standaloneItems = [];
+        remaining.forEach(s => {
+          const delimMatch = String(s.name).match(/^(.+?)\s*[-–—:|]\s*(.+)$/);
+          if (delimMatch && (s.category || 'subject') === 'subject') {
+            const gName = delimMatch[1].trim();
+            const subLbl = delimMatch[2].trim();
+            const gKey = normalizeArabic(gName);
+            if (!dynamicGroups.has(gKey)) dynamicGroups.set(gKey, { name: gName, category: 'subject', items: [] });
+            dynamicGroups.get(gKey).items.push({
+              label: subLbl,
+              value: s.score,
+              max: s.max ?? null,
+              isSubTotal: Boolean(s.isSubTotal || isSubTotalLabel(subLbl))
+            });
+          } else {
+            standaloneItems.push(s);
+          }
+        });
+
+        dynamicGroups.forEach(dg => {
+          if (dg.items.length === 1) {
+            const it = dg.items[0];
+            cards.push({
+              name: dg.name,
+              category: 'subject',
+              isCore: true,
+              detailMode: 'generic',
+              details: it.isSubTotal ? [] : [{ label: it.label, value: it.value, max: it.max }],
+              totalItem: { label: it.isSubTotal ? it.label : 'درجة المادة', value: it.value, max: it.max }
+            });
+          } else {
+            const details = [];
+            let totalItem = null;
+            dg.items.forEach(it => {
+              if (it.isSubTotal) totalItem = { label: it.label || 'مجموع المادة', value: it.value, max: it.max };
+              else details.push({ label: it.label, value: it.value, max: it.max });
+            });
+            if (!totalItem && details.length > 1) {
+              let sum = 0, mxSum = 0, anyNum = false, anyMax = false;
+              details.forEach(d => {
+                const sn = parseNumeric(d.value);
+                const mn = parseNumeric(d.max);
+                if (sn !== null) { sum += sn; anyNum = true; }
+                if (mn !== null) { mxSum += mn; anyMax = true; }
+              });
+              if (anyNum) totalItem = { label: 'مجموع المادة', value: Number(sum.toFixed(2)), max: anyMax ? Number(mxSum.toFixed(2)) : null };
+            }
+            cards.push({ name: dg.name, category: 'subject', isCore: true, detailMode: 'generic', details, totalItem });
+          }
+        });
+
+        standaloneItems.forEach(s => {
+          const cat = s.category || 'subject';
+          cards.push({
+            name: s.name,
+            category: cat,
+            isCore: true,
+            detailMode: 'generic',
+            details: [],
+            totalItem: {
+              label: cat === 'subject' ? 'درجة المادة' : (CATEGORY_LABELS[cat] || 'الدرجة'),
+              value: s.score,
+              max: s.max ?? null
+            }
+          });
+        });
+
+        return cards;
+      }
+
+      function renderCellValWithOptionalMax(val, cellMax) {
+        if (val === null || val === undefined || val === '') return '—';
+        const str = formatValue(val, 3);
+        if (str === '—') return '—';
+        const isWord = typeof val === 'string' && parseNumeric(val) === null && val.trim() !== '';
+        if (isWord) {
+          const disp = str === 'غ' ? 'غائب (غ)' : str;
+          return `<span class="status-badge ${getStatusBadgeClass(val)}" style="font-size:0.74rem;padding:0.08rem 0.45rem;">${escapeHtml(disp)}</span>`;
+        }
+        if (cellMax !== null && cellMax !== undefined && cellMax !== '') {
+          return `${escapeHtml(str)}<span class="sub-cell-max">/ ${escapeHtml(formatValue(cellMax, 2))}</span>`;
+        }
+        return escapeHtml(str);
+      }
+
+      function renderSingleSubjectCardHTML(card, cardIdx) {
+        const cat = card.category || 'subject';
+        const isStructured = card.detailMode === 'two-term-table' || card.detailMode === 'manazel-table';
+        const cardCls = cat === 'behavior'
+          ? 'card-behavior'
+          : (cat === 'assessment' ? 'card-assessment' : (card.isCore === false ? 'card-non-core' : ''));
+
+        // Header badges
+        const badges = [];
+        if (cat !== 'subject') {
+          badges.push(`<span class="subject-detail-cat">${escapeHtml(CATEGORY_LABELS[cat] || 'بند')}</span>`);
+        } else if (isStructured) {
+          badges.push(`<span class="subject-detail-cat">${card.isCore === false ? 'غير مضافة' : 'مادة أساسية'}</span>`);
+        }
+
+        // Main final score & status
+        const totalObj = card.totalItem || { label: 'الدرجة النهائية', value: null, max: 100 };
+        const rawScore = totalObj.value;
+        const rawMax = totalObj.max;
+        const numScore = parseNumeric(rawScore);
+        const numMax = parseNumeric(rawMax);
+        const isAbsentWord = typeof rawScore === 'string' && parseNumeric(rawScore) === null && rawScore.trim() !== '';
+        const scoreDisp = isAbsentWord
+          ? (String(rawScore).trim() === 'غ' ? 'غائب (غ)' : formatValue(rawScore))
+          : formatValue(rawScore, 3);
+
+        const pct = (numScore !== null && numMax !== null && numMax > 0)
+          ? Math.max(0, Math.min(100, (numScore / numMax) * 100))
+          : null;
+
+        let statusText = card.status ? String(card.status).trim() : '';
+        if (!statusText && isAbsentWord && String(rawScore).trim() === 'غ') statusText = 'غائب (غ)';
+        const statusCls = statusText ? getStatusBadgeClass(statusText) : '';
+        const statusDisplayText = statusText === 'غ' ? 'غائب (غ)' : statusText;
+
+        let barCls = '';
+        if (statusCls === 'status-pass') barCls = 'bar-pass';
+        else if (statusCls === 'status-warn') barCls = 'bar-warn';
+        else if (statusCls === 'status-fail' || isAbsentWord) barCls = 'bar-fail';
+        else if (pct !== null) barCls = pct >= 50 ? 'bar-pass' : 'bar-fail';
+
+        // Summary chips shown while card is collapsed
+        const chips = [];
+        if (card.detailMode === 'two-term-table') {
+          if (card.termsTotal !== null && card.termsTotal !== undefined && card.termsTotal !== '') {
+            chips.push(`<span class="subject-mini-chip">مجموع الترمين: <strong>${escapeHtml(formatValue(card.termsTotal, 3))}</strong> / ${escapeHtml(formatValue(card.termsTotalMax ?? 200, 2))}</span>`);
+          }
+          if (card.avgCoursework !== null && card.avgCoursework !== undefined && card.avgCoursework !== '') {
+            chips.push(`<span class="subject-mini-chip">أعمال السنة: <strong>${escapeHtml(formatValue(card.avgCoursework, 3))}</strong> / ${escapeHtml(formatValue(card.avgCourseworkMax ?? 70, 2))}</span>`);
+          }
+          if (card.avgWritten !== null && card.avgWritten !== undefined && card.avgWritten !== '') {
+            chips.push(`<span class="subject-mini-chip">التحريري: <strong>${escapeHtml(formatValue(card.avgWritten, 3))}</strong> / ${escapeHtml(formatValue(card.avgWrittenMax ?? 30, 2))}</span>`);
+          }
+          // For Programming (which has no avgCoursework/avgWritten), show T1 & T2 totals
+          if (card.avgCoursework === null && card.avgWritten === null) {
+            if (card.t1Total !== null && card.t1Total !== undefined && card.t1Total !== '') {
+              chips.push(`<span class="subject-mini-chip">الترم الأول: <strong>${escapeHtml(formatValue(card.t1Total, 3))}</strong> / 100</span>`);
+            }
+            if (card.t2Total !== null && card.t2Total !== undefined && card.t2Total !== '') {
+              chips.push(`<span class="subject-mini-chip">الترم الثاني: <strong>${escapeHtml(formatValue(card.t2Total, 3))}</strong> / 100</span>`);
+            }
+          }
+        } else if (card.detailMode === 'manazel-table') {
+          if (card.t1Total !== null && card.t1Total !== undefined && card.t1Total !== '') {
+            chips.push(`<span class="subject-mini-chip">ترم أول: <strong>${escapeHtml(formatValue(card.t1Total, 2))}</strong> / 100</span>`);
+          }
+          if (card.t2Total !== null && card.t2Total !== undefined && card.t2Total !== '') {
+            chips.push(`<span class="subject-mini-chip">ترم ثاني: <strong>${escapeHtml(formatValue(card.t2Total, 2))}</strong> / 100</span>`);
+          }
+          if (card.termsTotal !== null && card.termsTotal !== undefined && card.termsTotal !== '') {
+            chips.push(`<span class="subject-mini-chip">مجموع الترمين: <strong>${escapeHtml(formatValue(card.termsTotal, 2))}</strong> / 200</span>`);
+          }
+        } else if (Array.isArray(card.details) && card.details.length > 0) {
+          chips.push(`<span class="subject-mini-chip">${card.details.length} بنود فرعية</span>`);
+        }
+
+        // Build collapsible details content
+        let hasDetailsPanel = false;
+        let detailsInnerHtml = '';
+
+        if (card.detailMode === 'two-term-table' && Array.isArray(card.termRows) && card.termRows.length > 0) {
+          hasDetailsPanel = true;
+          const rowsHtml = card.termRows.map(r => {
+            if (r.isSection) {
+              return `<tr class="row-section-sep"><td colspan="4">${escapeHtml(r.label)}</td></tr>`;
+            }
+            const trCls = r.isTermTotal ? 'row-term-total' : (r.isSubtotal ? 'row-subtotal' : '');
+            const diffMax = (r.t1Max !== undefined && r.t2Max !== undefined && r.t1Max !== r.t2Max);
+            const t1Html = renderCellValWithOptionalMax(r.t1, diffMax ? r.t1Max : null);
+            const t2Html = renderCellValWithOptionalMax(r.t2, diffMax ? r.t2Max : null);
+            const maxColStr = diffMax
+              ? `${r.t1Max != null ? formatValue(r.t1Max, 2) : '—'} | ${r.t2Max != null ? formatValue(r.t2Max, 2) : '—'}`
+              : (r.max !== null && r.max !== undefined && r.max !== '' ? formatValue(r.max, 2) : '—');
+            return `
+              <tr class="${trCls}">
+                <td>${escapeHtml(r.label)}</td>
+                <td>${t1Html}</td>
+                <td>${t2Html}</td>
+                <td>${escapeHtml(maxColStr)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          detailsInnerHtml = `
+            <div class="sub-details-table-wrap">
+              <table class="sub-details-table">
+                <thead>
+                  <tr>
+                    <th>البند الفرعي</th>
+                    <th>الترم الأول</th>
+                    <th>الترم الثاني</th>
+                    <th>العظمى</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            ${card.detailNote ? `<div class="subject-detail-note">${escapeHtml(card.detailNote)}</div>` : ''}
+          `;
+        } else if (card.detailMode === 'manazel-table' && Array.isArray(card.manazelRows) && card.manazelRows.length > 0) {
+          hasDetailsPanel = true;
+          const rowsHtml = card.manazelRows.map(r => {
+            const trCls = r.isFinal ? 'row-term-total' : (r.isSubtotal ? 'row-subtotal' : '');
+            return `
+              <tr class="${trCls}">
+                <td>${escapeHtml(r.label)}</td>
+                <td>${renderCellValWithOptionalMax(r.value, null)}</td>
+                <td>${r.max !== null && r.max !== undefined ? escapeHtml(formatValue(r.max, 2)) : '—'}</td>
+              </tr>
+            `;
+          }).join('');
+
+          detailsInnerHtml = `
+            <div class="sub-details-table-wrap">
+              <table class="sub-details-table">
+                <thead>
+                  <tr>
+                    <th>البند</th>
+                    <th>الدرجة</th>
+                    <th>النهاية العظمى</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            ${card.detailNote ? `<div class="subject-detail-note">${escapeHtml(card.detailNote)}</div>` : ''}
+          `;
+        } else if (Array.isArray(card.details) && card.details.length > 0) {
+          hasDetailsPanel = true;
+          detailsInnerHtml = `
+            <div class="subject-detail-body" style="padding:0.2rem 0.25rem;background:transparent;">
+              ${card.details.map(d => {
+                const valStr = formatValue(d.value, 3);
+                const isWord = typeof d.value === 'string' && parseNumeric(d.value) === null && d.value.trim() !== '';
+                const valDisplay = isWord
+                  ? `<span class="status-badge ${getStatusBadgeClass(d.value)}" style="font-size:0.78rem;padding:0.1rem 0.5rem;">${escapeHtml(valStr)}</span>`
+                  : `${escapeHtml(valStr)}${(d.max !== null && d.max !== undefined && d.max !== '') ? `<span class="detail-max">/ ${escapeHtml(formatValue(d.max, 2))}</span>` : ''}`;
+                return `
+                  <div class="subject-detail-row">
+                    <span class="detail-label">${escapeHtml(d.label)}</span>
+                    <span class="detail-val">${valDisplay}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const panelId = `sub-det-panel-${cardIdx}-${Math.random().toString(36).slice(2, 7)}`;
+
+        return `
+          <div class="subject-detail-card ${cardCls}">
+            <div class="subject-detail-head">
+              <span class="subject-detail-name">${escapeHtml(card.name)}</span>
+              <div class="subject-head-badges">${badges.join('')}</div>
+            </div>
+            <div class="subject-summary-box">
+              <div class="subject-score-row">
+                <div class="subject-score-main">
+                  ${isAbsentWord
+                    ? `<span class="status-badge ${getStatusBadgeClass(rawScore)}" style="font-size:0.95rem;padding:0.22rem 0.75rem;">${escapeHtml(scoreDisp)}</span>`
+                    : `<span class="subject-score-num">${escapeHtml(scoreDisp)}</span>${(rawMax !== null && rawMax !== undefined && rawMax !== '') ? `<span class="subject-score-max">/ ${escapeHtml(formatValue(rawMax, 2))}</span>` : ''}`
+                  }
+                </div>
+                ${statusDisplayText && !isAbsentWord
+                  ? `<span class="status-badge ${statusCls}" style="font-size:0.78rem;padding:0.16rem 0.6rem;">${escapeHtml(statusDisplayText)}</span>`
+                  : ''
+                }
+              </div>
+              ${pct !== null ? `<div class="subject-score-bar-track"><div class="subject-score-bar-fill ${barCls}" style="width:${pct.toFixed(1)}%"></div></div>` : ''}
+              ${chips.length > 0 ? `<div class="subject-mini-chips">${chips.join('')}</div>` : ''}
+            </div>
+            ${hasDetailsPanel ? `
+              <div class="subject-toggle-wrap">
+                <button type="button" class="subject-toggle-btn" aria-expanded="false" aria-controls="${panelId}">
+                  <span class="toggle-text">عرض التفاصيل</span>
+                  <span class="toggle-arrow">▾</span>
+                </button>
+              </div>
+              <div id="${panelId}" class="subject-details-panel hidden">
+                ${detailsInnerHtml}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
       function buildStudentStatementHTML(st) {
         const meta = [];
         meta.push({ label: 'اسم الطالب', value: st.name || '—' });
         meta.push({ label: 'رقم الجلوس', value: st.seatNumber || '—' });
-        if (st.grade) meta.push({ label: 'الصف / الشعبة', value: st.grade });
+        if (st.grade) meta.push({ label: 'الصف / النظام', value: st.grade });
         if (st.className) meta.push({ label: 'الفصل / اللجنة', value: st.className });
         if (Array.isArray(st.metaFields)) {
           st.metaFields.forEach(mf => {
@@ -2199,214 +3422,231 @@ service cloud.firestore {
           });
         }
 
-        const subjects = Array.isArray(st.subjects) ? st.subjects.filter(s => s && s.name) : [];
-        const behaviorItems = subjects.filter(s => s.category === 'behavior');
-        const assessmentItems = subjects.filter(s => s.category === 'assessment');
+        const subjectCards = buildDetailedSubjectCards(st);
 
-        const kpis = [];
+        let subjectsCardsHtml = '';
+        if (subjectCards.length > 0) {
+          const hasCoreSplit = subjectCards.some(c => c.isCore === false) && subjectCards.some(c => c.isCore !== false);
+          const hasAnyExpandable = subjectCards.some(c =>
+            (c.detailMode === 'two-term-table' && c.termRows && c.termRows.length > 0) ||
+            (c.detailMode === 'manazel-table' && c.manazelRows && c.manazelRows.length > 0) ||
+            (c.details && c.details.length > 0)
+          );
+
+          let cardsSectionsMarkup = '';
+          if (hasCoreSplit) {
+            const coreCards = subjectCards.filter(c => c.isCore !== false);
+            const nonCoreCards = subjectCards.filter(c => c.isCore === false);
+            cardsSectionsMarkup = `
+              <div class="subjects-group-title">
+                <span>المواد الأساسية (المضافة للمجموع الكلي)</span>
+                <span class="subjects-group-count">${coreCards.length} مواد</span>
+              </div>
+              <div class="subjects-cards-grid v7-cards-grid">
+                ${coreCards.map((c, idx) => renderSingleSubjectCardHTML(c, idx)).join('')}
+              </div>
+              <div class="subjects-group-title non-core-group">
+                <span>المواد غير المضافة للمجموع</span>
+                <span class="subjects-group-count">${nonCoreCards.length} مواد</span>
+              </div>
+              <div class="subjects-cards-grid v7-cards-grid">
+                ${nonCoreCards.map((c, idx) => renderSingleSubjectCardHTML(c, coreCards.length + idx)).join('')}
+              </div>
+            `;
+          } else {
+            cardsSectionsMarkup = `
+              <div class="subjects-cards-grid v7-cards-grid">
+                ${subjectCards.map((c, idx) => renderSingleSubjectCardHTML(c, idx)).join('')}
+              </div>
+            `;
+          }
+
+          subjectsCardsHtml = `
+            <div class="subjects-toolbar">
+              <h4 class="section-heading" style="margin:0;border:none;padding:0;">
+                <span class="title-left">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                  بيان درجات المواد الدراسية
+                </span>
+                <span class="raw-sections-count">${subjectCards.length} مادة</span>
+              </h4>
+              ${hasAnyExpandable ? `
+                <button type="button" class="toggle-all-details-btn" data-expanded="false">
+                  <span>فتح تفاصيل كل المواد ▾</span>
+                </button>
+              ` : ''}
+            </div>
+            ${cardsSectionsMarkup}
+          `;
+        }
+
+        // Grand Total Box shown at the VERY END after all subjects — directly from Excel total column!
+        const grandMetrics = [];
         if (st.total !== null && st.total !== undefined && st.total !== '') {
           const sub = (st.maxTotal !== null && st.maxTotal !== undefined && st.maxTotal !== '')
-            ? `من إجمالي ${formatValue(st.maxTotal)}` : '';
-          kpis.push({ cls: 'primary-kpi', label: 'المجموع الكلي', value: formatValue(st.total), sub });
+            ? `من إجمالي ${formatValue(st.maxTotal, 2)}` : '';
+          grandMetrics.push({ isMain: true, label: 'المجموع الكلي', value: formatTotalValue(st.total), sub });
         }
         if (appSettings.showPercentage !== false && st.percentage !== null && st.percentage !== undefined && st.percentage !== '') {
           const pctNum = parseNumeric(st.percentage);
-          kpis.push({ cls: '', label: 'النسبة المئوية', value: pctNum !== null ? `${roundNum(pctNum)}%` : formatValue(st.percentage), sub: '' });
-        }
-        if (behaviorItems.length === 1) {
-          const b = behaviorItems[0];
-          const bSub = (b.max !== null && b.max !== undefined && b.max !== '') ? `من ${formatValue(b.max)}` : '';
-          kpis.push({ cls: 'behavior-kpi', label: b.name, value: formatValue(b.score), sub: bSub });
-        } else if (behaviorItems.length > 1) {
-          let sum = 0, mx = 0, hasNum = false, hasMx = false;
-          behaviorItems.forEach(b => {
-            const sn = parseNumeric(b.score);
-            const mn = parseNumeric(b.max);
-            if (sn !== null) { sum += sn; hasNum = true; }
-            if (mn !== null) { mx += mn; hasMx = true; }
-          });
-          if (hasNum) {
-            kpis.push({
-              cls: 'behavior-kpi',
-              label: 'السلوك والمواظبة',
-              value: roundNum(sum),
-              sub: hasMx ? `من ${roundNum(mx)} (${behaviorItems.length} بنود)` : `${behaviorItems.length} بنود مسجلة`
-            });
-          }
-        }
-        if (assessmentItems.length === 1) {
-          const a = assessmentItems[0];
-          const aSub = (a.max !== null && a.max !== undefined && a.max !== '') ? `من ${formatValue(a.max)}` : '';
-          kpis.push({ cls: 'assessment-kpi', label: a.name, value: formatValue(a.score), sub: aSub });
-        } else if (assessmentItems.length > 1) {
-          let sum = 0, mx = 0, hasNum = false, hasMx = false;
-          assessmentItems.forEach(a => {
-            const sn = parseNumeric(a.score);
-            const mn = parseNumeric(a.max);
-            if (sn !== null) { sum += sn; hasNum = true; }
-            if (mn !== null) { mx += mn; hasMx = true; }
-          });
-          if (hasNum) {
-            kpis.push({
-              cls: 'assessment-kpi',
-              label: 'التقييمات والأنشطة',
-              value: roundNum(sum),
-              sub: hasMx ? `من ${roundNum(mx)} (${assessmentItems.length} بنود)` : `${assessmentItems.length} بنود مسجلة`
-            });
-          }
-        }
-        if (st.rank !== null && st.rank !== undefined && String(st.rank).trim() !== '') {
-          kpis.push({ cls: '', label: 'الترتيب / المركز', value: formatValue(st.rank), sub: '' });
+          grandMetrics.push({ isMain: false, label: 'النسبة المئوية', value: pctNum !== null ? `${Number(pctNum.toFixed(2))}%` : formatValue(st.percentage), sub: '' });
         }
         if (appSettings.showStatus !== false && st.status) {
-          kpis.push({ cls: '', label: 'الحالة / التقدير', value: formatValue(st.status), sub: '' });
+          grandMetrics.push({ isMain: false, label: 'الحالة / التقدير', value: formatValue(st.status), sub: '', isStatus: true });
+        }
+        if (st.rank !== null && st.rank !== undefined && String(st.rank).trim() !== '') {
+          grandMetrics.push({ isMain: false, label: 'الترتيب / المركز', value: formatValue(st.rank), sub: '' });
         }
 
-        const hasMixedCats = new Set(subjects.map(s => s.category || 'subject')).size > 1;
-        const hasAnyMax = subjects.some(s => s.max !== null && s.max !== undefined && s.max !== '');
+        const grandTotalBannerHtml = grandMetrics.length > 0 ? `
+          <div class="grand-total-banner-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="7"/>
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+            المجموع الكلي والنتيجة النهائية
+          </div>
+          <div class="grand-total-metrics">
+            ${grandMetrics.map(m => `
+              <div class="grand-metric-box ${m.isMain ? 'is-main-total' : ''}">
+                <div class="grand-metric-label">${escapeHtml(m.label)}</div>
+                <div class="grand-metric-value">${m.isStatus
+                  ? `<span class="status-badge ${getStatusBadgeClass(m.value)}" style="font-size:1rem;padding:0.25rem 0.9rem;">${escapeHtml(m.value)}</span>`
+                  : escapeHtml(m.value)
+                }</div>
+                ${m.sub ? `<div class="grand-metric-sub">${escapeHtml(m.sub)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
 
-        const rowsHtml = subjects.map(s => {
-          const cat = s.category || 'subject';
-          const rowCls = cat === 'behavior' ? 'row-behavior' : (cat === 'assessment' ? 'row-assessment' : '');
-          const scoreVal = formatValue(s.score);
-          const maxVal = (s.max !== null && s.max !== undefined && s.max !== '') ? formatValue(s.max) : '—';
-          const isWordStatus = typeof s.score === 'string' && parseNumeric(s.score) === null && s.score.trim() !== '';
-          const scoreDisplay = isWordStatus
-            ? `<span class="status-badge ${getStatusBadgeClass(s.score)}" style="font-size:0.84rem;padding:0.15rem 0.65rem;">${escapeHtml(scoreVal)}</span>`
-            : `<strong>${escapeHtml(scoreVal)}</strong>`;
-          return `
-            <tr class="${rowCls}">
-              <td><strong>${escapeHtml(s.name)}</strong></td>
-              ${hasMixedCats ? `<td class="num-cell"><span class="cat-tag cat-${escapeHtml(cat)}">${escapeHtml(CATEGORY_LABELS[cat] || 'بند')}</span></td>` : ''}
-              <td class="num-cell">${scoreDisplay}</td>
-              ${hasAnyMax ? `<td class="num-cell">${escapeHtml(maxVal)}</td>` : ''}
-            </tr>
+        // Optional collapsible original Excel table (does NOT hide the subject cards!)
+        const excelTables = Array.isArray(st.excelTables)
+          ? st.excelTables.filter(t => t && Array.isArray(t.headerRows) && t.headerRows.length > 0 && Array.isArray(t.values))
+          : [];
+
+        let excelMirrorHtml = '';
+        if (excelTables.length > 0) {
+          const innerTables = excelTables.map(tbl => {
+            const theadRows = tbl.headerRows.map(hr => {
+              const cells = Array.isArray(hr.cells) ? hr.cells : [];
+              const ths = cells.map(c => {
+                const cs = c.cs && c.cs > 1 ? ` colspan="${c.cs}"` : '';
+                const rs = c.rs && c.rs > 1 ? ` rowspan="${c.rs}"` : '';
+                return `<th${cs}${rs}>${escapeHtml(c.t || '')}</th>`;
+              }).join('');
+              return `<tr>${ths}</tr>`;
+            }).join('');
+
+            const tds = tbl.values.map(v => {
+              const str = (v === null || v === undefined || String(v).trim() === '') ? '—' : formatValue(v);
+              return `<td>${escapeHtml(str)}</td>`;
+            }).join('');
+
+            return `
+              <div class="excel-mirror-card">
+                <div class="excel-mirror-head">
+                  <strong>${escapeHtml(tbl.title || 'بيان النتيجة كما ورد بالشيت')}</strong>
+                  <span class="excel-mirror-hint">مرّر يميناً ويساراً لعرض كافة الأعمدة</span>
+                </div>
+                <div class="excel-mirror-scroll">
+                  <table class="exact-excel-table">
+                    <thead>${theadRows}</thead>
+                    <tbody><tr>${tds}</tr></tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          excelMirrorHtml = `
+            <details class="excel-mirror-details">
+              <summary>عرض جدول الشيت الأصلي كاملاً كما ورد في ملف الإكسل</summary>
+              ${innerTables}
+            </details>
           `;
-        }).join('');
+        }
 
         const rawSections = Array.isArray(st.rawSections)
           ? st.rawSections.filter(sec => sec && Array.isArray(sec.fields) && sec.fields.length > 0)
           : [];
         const totalRawFields = rawSections.reduce((acc, sec) => acc + sec.fields.length, 0);
 
-        const buildRawSectionsMarkup = (mode = rawViewMode) => {
-          if (!rawSections.length) return '';
-          return rawSections.map(sec => {
-            const hasAnySecMax = sec.fields.some(f => f && f.max !== null && f.max !== undefined && f.max !== '');
-            const secTitle = sec.title || 'بيانات من ملف الإكسل';
-            let bodyMarkup = '';
-
-            if (mode === 'table') {
-              const rows = sec.fields.map(f => {
-                const role = f.role || 'other';
-                const rowCls = role === 'behavior' ? 'row-behavior' : (role === 'assessment' ? 'row-assessment' : '');
-                const valStr = formatValue(f.value);
-                const isStatusBadge = role === 'status' && valStr !== '—';
-                const valHtml = isStatusBadge
-                  ? `<span class="status-badge ${getStatusBadgeClass(valStr)}" style="font-size:0.84rem;padding:0.15rem 0.65rem;">${escapeHtml(valStr)}</span>`
-                  : `<strong>${escapeHtml(valStr)}</strong>`;
-                const roleLabel = ROLE_BADGE_LABELS[role] || 'بيان';
-                const tagCls = (role === 'behavior' || role === 'assessment' || role === 'subject') ? `cat-${role}` : 'cat-other';
-                const maxTxt = (f.max !== null && f.max !== undefined && f.max !== '') ? escapeHtml(formatValue(f.max)) : '—';
-                return `
-                  <tr class="${rowCls}">
-                    <td><strong>${escapeHtml(f.label)}</strong></td>
-                    <td class="num-cell"><span class="cat-tag ${tagCls}">${escapeHtml(roleLabel)}</span></td>
-                    <td class="num-cell">${valHtml}</td>
-                    ${hasAnySecMax ? `<td class="num-cell">${maxTxt}</td>` : ''}
-                  </tr>
-                `;
-              }).join('');
-              bodyMarkup = `
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>اسم العمود / البيان</th>
-                        <th class="num-cell">التصنيف</th>
-                        <th class="num-cell">القيمة المسجلة</th>
-                        ${hasAnySecMax ? '<th class="num-cell">العظمى</th>' : ''}
-                      </tr>
-                    </thead>
-                    <tbody>${rows}</tbody>
-                  </table>
-                </div>
-              `;
-            } else {
-              const items = sec.fields.map(f => {
-                const role = f.role || 'other';
-                const valStr = formatValue(f.value);
-                const isStatusBadge = role === 'status' && valStr !== '—';
-                const valHtml = isStatusBadge
-                  ? `<span class="status-badge ${getStatusBadgeClass(valStr)}" style="font-size:0.85rem;padding:0.16rem 0.7rem;">${escapeHtml(valStr)}</span>`
-                  : `<span class="raw-kv-value">${escapeHtml(valStr)}</span>`;
-                const maxTxt = (f.max !== null && f.max !== undefined && f.max !== '')
-                  ? `<span class="raw-kv-max">/ ${escapeHtml(formatValue(f.max))}</span>` : '';
-                return `
-                  <div class="raw-kv-item role-${escapeHtml(role)}">
-                    <div class="raw-kv-top">
-                      <span class="raw-kv-label">${escapeHtml(f.label)}</span>
-                    </div>
-                    <div class="raw-kv-val-row">${valHtml}${maxTxt}</div>
-                  </div>
-                `;
-              }).join('');
-              bodyMarkup = `<div class="raw-kv-grid">${items}</div>`;
-            }
-
-            return `
-              <div class="raw-section-card">
-                <div class="raw-section-card-head">
-                  <div class="raw-section-title">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--primary);">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                      <polyline points="14 2 14 8 20 8"/>
-                      <line x1="8" y1="13" x2="16" y2="13"/>
-                      <line x1="8" y1="17" x2="16" y2="17"/>
-                    </svg>
-                    <span>${escapeHtml(secTitle)}</span>
-                  </div>
-                  <span class="raw-section-badge">${sec.fields.length} بيان مسجل</span>
-                </div>
-                ${bodyMarkup}
-              </div>
-            `;
-          }).join('');
-        };
-
-        const rawSectionsFullHtml = rawSections.length > 0 ? `
+        const rawSectionsFullHtml = (subjectCards.length === 0 && rawSections.length > 0) ? `
           <div class="raw-sections-header">
             <h4>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <line x1="3" y1="9" x2="21" y2="9"/>
-                <line x1="3" y1="15" x2="21" y2="15"/>
-                <line x1="9" y1="3" x2="9" y2="21"/>
-              </svg>
               مربع النتيجة المفصل — كافة البيانات المسجلة لرقم الجلوس
-              <span class="raw-sections-count">${rawSections.length > 1 ? `${rawSections.length} مصادر • ` : ''}${totalRawFields} بند</span>
+              <span class="raw-sections-count">${totalRawFields} بند</span>
             </h4>
-            <div class="raw-view-toggle" role="group" aria-label="طريقة العرض">
-              <button type="button" class="raw-mode-btn ${rawViewMode === 'cards' ? 'active' : ''}" data-mode="cards">بطاقات</button>
-              <button type="button" class="raw-mode-btn ${rawViewMode === 'table' ? 'active' : ''}" data-mode="table">جدول</button>
-            </div>
           </div>
-          <div class="raw-sections-list">${buildRawSectionsMarkup(rawViewMode)}</div>
+          <div class="raw-sections-list">${rawSections.map(sec => `
+            <div class="raw-section-card">
+              <div class="raw-section-card-head">
+                <div class="raw-section-title"><span>${escapeHtml(sec.title || 'بيانات من ملف الإكسل')}</span></div>
+                <span class="raw-section-badge">${sec.fields.length} بيان مسجل</span>
+              </div>
+              <div class="raw-kv-grid">${sec.fields.map(f => `
+                <div class="raw-kv-item role-${escapeHtml(f.role || 'other')}">
+                  <div class="raw-kv-top"><span class="raw-kv-label">${escapeHtml(f.label)}</span></div>
+                  <div class="raw-kv-val-row"><span class="raw-kv-value">${escapeHtml(formatValue(f.value))}</span>${(f.max !== null && f.max !== undefined && f.max !== '') ? `<span class="raw-kv-max">/ ${escapeHtml(formatValue(f.max))}</span>` : ''}</div>
+                </div>
+              `).join('')}</div>
+            </div>
+          `).join('')}</div>
         ` : '';
 
         return {
           metaHtml: meta.map(m => `<div class="meta-item"><div class="label">${escapeHtml(m.label)}</div><div class="value">${escapeHtml(m.value)}</div></div>`).join(''),
-          kpiHtml: kpis.map(k => `<div class="kpi-box ${k.cls}"><div class="kpi-label">${escapeHtml(k.label)}</div><div class="kpi-value">${escapeHtml(k.value)}</div>${k.sub ? `<div class="kpi-sub">${escapeHtml(k.sub)}</div>` : ''}</div>`).join(''),
-          hasKpis: kpis.length > 0,
-          hasSubjects: subjects.length > 0,
-          hasMixedCats,
-          hasAnyMax,
-          rowsHtml,
-          hasRawSections: rawSections.length > 0,
+          hasSubjectCards: subjectCards.length > 0,
+          subjectsCardsHtml,
+          hasGrandTotal: grandMetrics.length > 0,
+          grandTotalBannerHtml,
+          hasExcelMirror: excelTables.length > 0,
+          excelMirrorHtml,
+          hasRawSections: subjectCards.length === 0 && rawSections.length > 0,
           rawSectionsFullHtml,
           totalRawFields
         };
       }
+
+      // Global delegated click handler for per-subject "عرض التفاصيل" and "فتح/إغلاق كل التفاصيل" buttons
+      document.addEventListener('click', (e) => {
+        const singleBtn = e.target.closest('.subject-toggle-btn');
+        if (singleBtn) {
+          const panelId = singleBtn.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (!panel) return;
+          const isOpen = singleBtn.getAttribute('aria-expanded') === 'true';
+          const nextOpen = !isOpen;
+          singleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          const txtEl = singleBtn.querySelector('.toggle-text');
+          if (txtEl) txtEl.textContent = nextOpen ? 'إخفاء التفاصيل' : 'عرض التفاصيل';
+          panel.classList.toggle('hidden', !nextOpen);
+          return;
+        }
+
+        const allBtn = e.target.closest('.toggle-all-details-btn');
+        if (allBtn) {
+          const scope = allBtn.closest('.subjects-cards-block, #resSubjectsCardsBlock, #studentPreviewBody, #previewStudentBox') || document;
+          const isAllOpen = allBtn.dataset.expanded === 'true';
+          const nextOpen = !isAllOpen;
+          allBtn.dataset.expanded = nextOpen ? 'true' : 'false';
+          allBtn.innerHTML = nextOpen ? '<span>إغلاق تفاصيل كل المواد ▴</span>' : '<span>فتح تفاصيل كل المواد ▾</span>';
+          scope.querySelectorAll('.subject-toggle-btn').forEach(btn => {
+            const pId = btn.getAttribute('aria-controls');
+            const p = pId ? document.getElementById(pId) : null;
+            btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+            const txtEl = btn.querySelector('.toggle-text');
+            if (txtEl) txtEl.textContent = nextOpen ? 'إخفاء التفاصيل' : 'عرض التفاصيل';
+            if (p) p.classList.toggle('hidden', !nextOpen);
+          });
+        }
+      });
 
       function bindRawModeToggle(container, st, rerenderFn) {
         if (!container) return;
@@ -2433,16 +3673,31 @@ service cloud.firestore {
         const built = buildStudentStatementHTML(st);
         document.getElementById('resMetaGrid').innerHTML = built.metaHtml;
 
+        // Hide legacy top KPI grid so Grand Total appears cleanly at the bottom after all subjects
         const kpiGrid = document.getElementById('resKpiGrid');
-        kpiGrid.classList.toggle('hidden', !built.hasKpis);
-        kpiGrid.innerHTML = built.kpiHtml;
+        if (kpiGrid) { kpiGrid.classList.add('hidden'); kpiGrid.innerHTML = ''; }
 
+        // 1. Detailed Subject Cards (each subject with its name, all grade details, and subject total)
+        const cardsBlock = document.getElementById('resSubjectsCardsBlock');
+        if (cardsBlock) {
+          cardsBlock.classList.toggle('hidden', !built.hasSubjectCards);
+          cardsBlock.innerHTML = built.hasSubjectCards ? built.subjectsCardsHtml : '';
+        }
+
+        // 2. Grand Total Box at the very bottom after all subjects
+        const grandBanner = document.getElementById('resGrandTotalBanner');
+        if (grandBanner) {
+          grandBanner.classList.toggle('hidden', !built.hasGrandTotal);
+          grandBanner.innerHTML = built.hasGrandTotal ? built.grandTotalBannerHtml : '';
+        }
+
+        // Hide legacy flat tables (replaced by detailed subject cards)
+        const matrixBlock = document.getElementById('resMatrixBlock');
+        if (matrixBlock) { matrixBlock.classList.add('hidden'); matrixBlock.innerHTML = ''; }
         const subjBlock = document.getElementById('resSubjectsBlock');
-        subjBlock.classList.toggle('hidden', !built.hasSubjects);
-        document.getElementById('catColHeader').classList.toggle('hidden', !built.hasMixedCats);
-        document.getElementById('maxColHeader').classList.toggle('hidden', !built.hasAnyMax);
-        document.getElementById('resSubjectsBody').innerHTML = built.rowsHtml;
+        if (subjBlock) { subjBlock.classList.add('hidden'); }
 
+        // Notes
         const notesBox = document.getElementById('resNotesBox');
         if (st.notes && String(st.notes).trim()) {
           notesBox.innerHTML = `<strong>ملاحظات:</strong> ${escapeHtml(st.notes)}`;
@@ -2451,12 +3706,20 @@ service cloud.firestore {
           notesBox.classList.add('hidden');
         }
 
+        // Fallback raw sections if no subject cards were parsed
         const rawBox = document.getElementById('resRawSections');
         if (rawBox) {
           const showRaw = appSettings.showAllExcelData !== false && built.hasRawSections;
           rawBox.classList.toggle('hidden', !showRaw);
           rawBox.innerHTML = showRaw ? built.rawSectionsFullHtml : '';
-          bindRawModeToggle(rawBox, st, () => renderStudentResult(st, true));
+        }
+
+        // Collapsible raw Excel sheet table at the very bottom
+        const excelMirrorBlock = document.getElementById('resExcelMirrorBlock');
+        if (excelMirrorBlock) {
+          const showMirror = appSettings.showAllExcelData !== false && built.hasExcelMirror;
+          excelMirrorBlock.classList.toggle('hidden', !showMirror);
+          excelMirrorBlock.innerHTML = showMirror ? built.excelMirrorHtml : '';
         }
 
         const resultSec = document.getElementById('resultSection');
@@ -2668,12 +3931,12 @@ service cloud.firestore {
           const container = document.getElementById('studentPreviewBody');
           container.innerHTML = `
             <div class="student-meta-grid">${built.metaHtml}</div>
-            ${built.hasKpis ? `<div class="kpi-grid">${built.kpiHtml}</div>` : ''}
-            ${built.hasSubjects ? `<div class="table-wrap"><table><thead><tr><th>المادة / العنصر</th>${built.hasMixedCats ? '<th class="num-cell">البند</th>' : ''}<th class="num-cell">الدرجة / القيمة</th>${built.hasAnyMax ? '<th class="num-cell">النهاية العظمى</th>' : ''}</tr></thead><tbody>${built.rowsHtml}</tbody></table></div>` : ''}
-            ${st.notes ? `<div class="result-notes"><strong>ملاحظات:</strong> ${escapeHtml(st.notes)}</div>` : ''}
+            ${built.hasSubjectCards ? `<div class="subjects-cards-block">${built.subjectsCardsHtml}</div>` : ''}
+            ${built.hasGrandTotal ? `<div class="grand-total-banner">${built.grandTotalBannerHtml}</div>` : ''}
             ${built.hasRawSections ? `<div class="raw-sections-wrap">${built.rawSectionsFullHtml}</div>` : ''}
+            ${st.notes ? `<div class="result-notes"><strong>ملاحظات:</strong> ${escapeHtml(st.notes)}</div>` : ''}
+            ${built.hasExcelMirror ? `<div class="excel-mirror-block">${built.excelMirrorHtml}</div>` : ''}
           `;
-          bindRawModeToggle(container, st, () => renderAdminPreviewModal(st));
         }
 
         body.querySelectorAll('.preview-st-btn').forEach(b => {
@@ -2734,7 +3997,7 @@ service cloud.firestore {
         const progBar = document.getElementById('uploadProgressBar');
         progBox.classList.remove('hidden');
         try {
-          const CHUNK = 400;
+          const CHUNK = 150;
           for (let i = 0; i < allStudents.length; i += CHUNK) {
             const batch = db.batch();
             allStudents.slice(i, i + CHUNK).forEach(s => batch.delete(db.collection('students').doc(s.seatNumber)));
@@ -2900,6 +4163,8 @@ service cloud.firestore {
           notes: document.getElementById('stNotes').value.trim(),
           subjects,
           metaFields,
+          subjectGroups: (prevSt && Array.isArray(prevSt.subjectGroups)) ? prevSt.subjectGroups : [],
+          excelTables: (prevSt && Array.isArray(prevSt.excelTables)) ? prevSt.excelTables : [],
           rawSections: (prevSt && Array.isArray(prevSt.rawSections)) ? prevSt.rawSections : [],
           updatedAt: new Date().toISOString()
         });
@@ -2941,7 +4206,7 @@ service cloud.firestore {
       });
 
       function extractMaxFromHeader(rawHeader) {
-        const clean = normalizeDigits(String(rawHeader || '')).replace(/\s+/g, ' ').trim();
+        const clean = normalizeDigits(String(rawHeader || '')).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
         let m = clean.match(/^(.*?)\s*[\(\[\{]\s*([0-9]+(?:\.[0-9]+)?)\s*[\)\]\}]\s*$/);
         if (m) return { label: m[1].trim(), max: Number(m[2]) };
         m = clean.match(/^(.*?)\s*(?:من|\/)\s*([0-9]+(?:\.[0-9]+)?)\s*$/);
@@ -2951,13 +4216,44 @@ service cloud.firestore {
 
       function isSeatHeader(text) {
         const plain = normalizeArabic(text).replace(/[._\-/\\:]+/g, ' ').replace(/\s+/g, ' ').trim();
-        return /(رقم\s*الجلوس|رقم\s*جلوس|ر\s*جلوس|كود\s*الجلوس|^الجلوس$|^جلوس$|seat\s*number|seat\s*no|seat\s*id|seat\s*#|^seat$|roll\s*no|roll\s*number|^roll$)/.test(plain);
+        return /(رقم\s*الجلوس|رقم\s*جلوس|ر\s*جلوس|^ر\s*ج$|كود\s*الجلوس|^الجلوس$|^جلوس$|seat\s*number|seat\s*no|seat\s*id|seat\s*#|^seat$|roll\s*no|roll\s*number|^roll$)/.test(plain);
       }
 
-      function detectColumnRole(headerText, sampleValues = [], detectedMax = null) {
+      function isSubHeaderKeyword(text) {
+        const plain = normalizeArabic(text).replace(/[._\-/\\:]+/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!plain) return false;
+        return /(اعمال السن|اعمال سنه|^اعمال$|اختبار شهر|اختبار الشهر|اختبار \d|شهر اول|شهر ثان|شهر \d|اختبار نصف|نصف العام|نصف السنه|اخر العام|الترم|الفصل الدراسي|تحريري|عملي|شفوي|مجموع|المجموع|درجه|الدرجه|تقييم|تقيم|تقويم|نشاط|انشط|سلوك|مواظب|اكتوبر|نوفمبر|ديسمبر|يناير|فبراير|مارس|ابريل|مايو|كشكول|كراس|مهام|تطبيق|حضور|غياب|الامتحان|الاختبار|امتحان|اختبار|الاجمالي|اجمالي|النهائي|كلي|متوسط|ورقه|مستوي|تقدير|صغري|عظمي|30%|40%|70%|100%)/.test(plain);
+      }
+
+      function isSubTotalLabel(text) {
+        const plain = normalizeArabic(text).replace(/[._\-/\\:]+/g, ' ').replace(/\s+/g, ' ').trim();
+        return /^(المجموع|مجموع|الاجمالي|اجمالي|الكلي|الدرجه الكليه|المجموع الكلي|المجموع النهائي|مجموع الماده|اجمالي الماده|الدرجه النهائيه|مجموع الدرجات|المجموع العام|total|sum|sub ?total)$/.test(plain)
+          || /(مجموع الماده|اجمالي الماده|مجموع الدرجات)/.test(plain);
+      }
+
+      function isGrandTotalGroupName(text) {
+        const gPlain = normalizeArabic(text).replace(/[._\-/\\:]+/g, ' ').replace(/\s+/g, ' ').trim();
+        return /^(المجموع|المجموع الكلي|المجموع النهائي|المجموع العام|الاجمالي|اجمالي الدرجات|جمله الدرجات|النتيجه|النتيجه النهائيه|التقدير العام|بيانات الطالب|البيانات الاساسيه|total|grand total)$/.test(gPlain);
+      }
+
+      function detectColumnRole(headerText, sampleValues = [], detectedMax = null, groupName = '', subLabel = '') {
         const parsed = extractMaxFromHeader(headerText);
         const plain = normalizeArabic(parsed.label).replace(/[._\-/\\:]+/g, ' ').replace(/\s+/g, ' ').trim();
         if (!plain) return 'ignore';
+
+        // If column belongs to a parent Subject group (e.g., اللغة العربية -> أعمال السنة / اختبار الشهر / تحريري / المجموع)
+        if (groupName) {
+          if (!isGrandTotalGroupName(groupName)) {
+            return 'subject';
+          }
+          // Column is inside a Grand Total / Final Result merged group: classify by subLabel first!
+          const subPlain = normalizeArabic(extractMaxFromHeader(subLabel || '').label).replace(/[._\-/\\:]+/g, ' ').replace(/\s+/g, ' ').trim();
+          if (/(النسبه|المئويه|percentage|percent|%)/.test(subPlain)) return 'percentage';
+          if (/(الحاله|النتيجه|التقدير|موقف|status|result|grade)/.test(subPlain)) return 'status';
+          if (/(الترتيب|المركز|rank)/.test(subPlain)) return 'rank';
+          if (/(النهايه العظمي|العظمي|الدرجه العظمي|max ?total|out of)/.test(subPlain)) return 'maxTotal';
+          if (/(المجموع|مجموع|الاجمالي|اجمالي|الدرجه|الكلي|total|sum)/.test(subPlain)) return 'total';
+        }
 
         if (/^(م|مسلسل|تسلسل|#|no|row|index)$/.test(plain)) return 'ignore';
         if (isSeatHeader(headerText)) return 'seat';
@@ -2965,14 +4261,15 @@ service cloud.firestore {
         if (/(ملاحظات|ملاحظه|تنبيه|توجيهات|notes?|comment)/.test(plain)) return 'notes';
         if (/(الترتيب|المركز|^ترتيب$|rank)/.test(plain)) return 'rank';
 
+        // Check percentage, status, maxTotal, total BEFORE generic keywords
+        if (/(النسبه|المئويه|percentage|percent|%)/.test(plain)) return 'percentage';
+        if (/^(الحاله|النتيجه|النتيجه النهائيه|التقدير|التقدير العام|موقف الطالب|حاله الطالب|status|result)$/.test(plain)) return 'status';
+        if (/(النهايه الصغري|الصغري|درجه النجاح|حد النجاح|min ?score|pass ?mark)/.test(plain)) return 'other';
+        if (/(النهايه العظمي|الدرجه العظمي|المجموع الكلي من|^العظمي$|max total|maxtotal|out of)/.test(plain)) return 'maxTotal';
+        if (/^(المجموع|المجموع الكلي|المجموع النهائي|المجموع العام|مجموع الدرجات|الاجمالي|اجمالي الدرجات|جمله الدرجات|total|sum|grand total)$/.test(plain) || /(المجموع الكلي|المجموع النهائي|مجموع الدرجات|جمله الدرجات|اجمالي الدرجات)/.test(plain)) return 'total';
+
         if (/(سلوك|سلوق|مواظب|حضور|غياب|انضباط|behavior|conduct|attendance|absence)/.test(plain)) return 'behavior';
         if (/(تقييم|تقيم|تقويم|انشط|نشاط|مهام|ادائي|مشروع|مشاريع|اعمال السن|كشكول|كراس|اختبار شهر|اختبار الشهر|اكتوبر|نوفمبر|ديسمبر|فبراير|مارس|ابريل|مايو|تطبيق|شفوي|عملي|واجب|مشاركه|assessment|activity|quiz|homework|monthly|task|project)/.test(plain)) return 'assessment';
-
-        if (/(النهايه الصغري|الصغري|درجه النجاح|حد النجاح|min ?score|pass ?mark)/.test(plain)) return 'other';
-        if (/(النهايه العظمي|المجموع النهائي|الدرجه النهائيه|المجموع الكلي من|^العظمي$|max total|maxtotal|out of)/.test(plain)) return 'maxTotal';
-        if (/^(المجموع|المجموع الكلي|الاجمالي|اجمالي الدرجات|جمله الدرجات|total|sum|grand total)$/.test(plain) || /(المجموع الكلي|جمله الدرجات)/.test(plain)) return 'total';
-        if (/(النسبه|المئويه|percentage|percent|%)/.test(plain)) return 'percentage';
-        if (/^(الحاله|النتيجه|التقدير|التقدير العام|موقف الطالب|حاله الطالب|status|result)$/.test(plain)) return 'status';
 
         if (/^(الصف|الصف الدراسي|الشعبه|التخصص|المجموعه|المسار|grade|track|stream)$/.test(plain)) return 'grade';
         if (/^(الفصل|اللجنه|رقم اللجنه|مقر اللجنه|class|classroom|committee)$/.test(plain)) return 'className';
@@ -2985,7 +4282,7 @@ service cloud.firestore {
           return (nonEmpty.length > 0 && numCount === 0) ? 'meta' : 'subject';
         }
 
-        const subjectPattern = /(لغه|عربي|انجليز|فرنس|المان|ايطال|اسبان|رياض|جبر|هندس|تفاضل|تكامل|استاتيكا|ديناميكا|احصاء|فيزياء|كيمياء|احياء|علوم|جيولوجيا|تاريخ|جغرافيا|دراسات|فلسف|منطق|نفس|اجتماع|دين|تربيه|حاسب|كمبيوتر|تكنولوجيا|برمج|مواطن|اقتصاد|محاسب|تجاره|زراع|صناع|رسم|فنيه|موسيقي|تحريري|نظري|تعبير|املاء|خط|نحو|قراءه|نصوص|بلاغه|ادب)/;
+        const subjectPattern = /(لغه|عربي|انجليز|فرنس|المان|ايطال|اسبان|رياض|جبر|هندس|تفاضل|تكامل|استاتيكا|ديناميكا|احصاء|فيزياء|كيمياء|احياء|علوم|جيولوجيا|تاريخ|جغرافيا|دراسات|فلسف|منطق|نفس|اجتماع|دين|تربيه|حاسب|كمبيوتر|تكنولوجيا|برمج|مواطن|اقتصاد|محاسب|تجاره|زراع|صناع|رسم|فنيه|موسيقي|تحريري|نظري|تعبير|املاء|خط|نحو|قراءه|نصوص|بلاغه|ادب|متكامل|وطنيه)/;
         if (detectedMax !== null || parsed.max !== null || subjectPattern.test(plain)) return 'subject';
 
         const nonEmpty = sampleValues.filter(v => v !== '' && v != null && String(v).trim() !== '');
@@ -2996,7 +4293,6 @@ service cloud.firestore {
       function formatExactCell(cell) {
         if (!cell) return '';
         if (cell.t === 'e') return '';
-        // Preserve exact integer strings for long IDs (National ID, phone, etc.) that Excel shows as 3.05E+13
         if (cell.t === 'n' && typeof cell.v === 'number' && Number.isFinite(cell.v)) {
           const w = (cell.w !== undefined && cell.w !== null) ? String(cell.w).trim() : '';
           const z = cell.z ? String(cell.z) : '';
@@ -3007,7 +4303,7 @@ service cloud.firestore {
             if (Number.isSafeInteger(cell.v)) return String(cell.v);
             return cell.v.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 10 });
           }
-          if (w && /[\/\-:]/.test(w)) return w; // formatted date or time
+          if (w && /[\/\-:]/.test(w)) return w;
           if (w && !/[eE][+-]?\d+$/.test(w)) return w;
           return Number(cell.v.toFixed(6)).toString();
         }
@@ -3033,7 +4329,7 @@ service cloud.firestore {
           }
           aoa.push(row);
         }
-        // Propagate vertically-merged header cells ONLY within the top 40 rows so merged "رقم الجلوس" or "الاسم" cells align cleanly
+        // Propagate vertically-merged header cells ONLY within the top 40 rows
         const merges = ws['!merges'] || [];
         merges.forEach(m => {
           if (m.e.r > m.s.r && m.s.r < 40 && m.s.c === m.e.c) {
@@ -3048,9 +4344,14 @@ service cloud.firestore {
         return aoa;
       }
 
+      function isIdentityHeader(txt) {
+        const p = normalizeArabic(txt);
+        return isSeatHeader(txt) || /^(الاسم|اسم الطالب|اسم التلميذ|مسلسل|م|الصف|الفصل|الشعبه|اللجنه|النوع|الديانه|الرقم القومي|كود الطالب)$/.test(p);
+      }
+
       function expandMergedHeaders(ws, aoa, headerIdx) {
         const merges = ws['!merges'] || [];
-        const headerRow = (aoa[headerIdx] || []).map(v => String(v ?? '').trim());
+        const headerRow = (aoa[headerIdx] || []).map(v => String(v ?? '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim());
         const startParent = Math.max(0, headerIdx - 2);
         let maxCols = headerRow.length;
         for (let rr = startParent; rr < headerIdx; rr++) {
@@ -3060,68 +4361,662 @@ service cloud.firestore {
         const parentMaps = [];
         for (let rr = startParent; rr < headerIdx; rr++) {
           const map = {};
+          const pRow = (aoa[rr] || []).map(v => String(v ?? '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim());
+
+          // Skip rows that are full-sheet title banners (e.g. "كشف درجات الصف الأول الثانوي...")
+          const nonEmptyParentCells = pRow.filter(Boolean).length;
+          const hasFullBanner = merges.some(m =>
+            m.s.r <= rr && m.e.r >= rr &&
+            (m.e.c - m.s.c + 1) >= Math.max(8, Math.floor(maxCols * 0.75)) &&
+            maxCols >= 10
+          );
+          if (hasFullBanner && nonEmptyParentCells <= 2) {
+            parentMaps.push(map);
+            continue;
+          }
+
+          // 1) Horizontal merges on parent row
           merges.forEach(m => {
             if (m.s.r <= rr && m.e.r >= rr && m.e.c > m.s.c) {
               const span = m.e.c - m.s.c + 1;
-              if (span >= Math.max(4, maxCols - 1)) return;
-              const txt = String((aoa[m.s.r] && aoa[m.s.r][m.s.c]) || '').trim();
-              if (txt && txt.length <= 50) {
+              if (span >= Math.max(8, Math.floor(maxCols * 0.75)) && maxCols >= 10) return;
+              const txt = String((aoa[m.s.r] && aoa[m.s.r][m.s.c]) || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+              if (txt && txt.length <= 70 && !isIdentityHeader(txt)) {
                 for (let c = m.s.c; c <= m.e.c; c++) map[c] = txt;
               }
             }
           });
+
+          // 2) Unmerged parent subject cells directly above sub-header cells
+          let carry = '';
+          for (let c = 0; c < maxCols; c++) {
+            const cellTxt = pRow[c] || '';
+            if (map[c]) {
+              carry = '';
+              continue;
+            }
+            const subTxt = headerRow[c] || '';
+            if (cellTxt && cellTxt.length <= 70 && !isIdentityHeader(cellTxt)) {
+              if (subTxt && normalizeArabic(cellTxt) !== normalizeArabic(subTxt)) {
+                map[c] = cellTxt;
+                carry = isSubHeaderKeyword(subTxt) ? cellTxt : '';
+              } else {
+                carry = '';
+              }
+            } else if (!cellTxt && carry && subTxt && (isSubHeaderKeyword(subTxt) || !isIdentityHeader(subTxt))) {
+              map[c] = carry;
+            } else {
+              carry = '';
+            }
+          }
           parentMaps.push(map);
         }
 
-        const headers = [];
+        const headerInfos = [];
         for (let c = 0; c < maxCols; c++) {
-          const parts = [];
+          const parentParts = [];
           parentMaps.forEach(pm => {
             const p = pm[c];
-            if (p && !isSeatHeader(p) && !/^(الاسم|اسم الطالب|مسلسل)$/.test(normalizeArabic(p))) {
-              if (!parts.some(x => normalizeArabic(x) === normalizeArabic(p))) parts.push(p);
+            if (p && !isIdentityHeader(p)) {
+              if (!parentParts.some(x => normalizeArabic(x) === normalizeArabic(p))) parentParts.push(p);
             }
           });
           const sub = headerRow[c] || '';
-          if (sub && !parts.some(x => normalizeArabic(x) === normalizeArabic(sub))) {
-            parts.push(sub);
+          let groupName = parentParts.length > 0 ? parentParts[parentParts.length - 1] : '';
+          let subLabel = sub;
+
+          if (groupName && (!subLabel || normalizeArabic(groupName) === normalizeArabic(subLabel))) {
+            subLabel = groupName;
+            groupName = '';
           }
-          headers.push(parts.join(' - ').trim());
+
+          // 3) Single-row delimited headers (e.g. "اللغة العربية - أعمال السنة" or "اللغة العربية / المجموع")
+          if (!groupName && subLabel && !isIdentityHeader(subLabel)) {
+            const dMatch = subLabel.match(/^(.+?)\s*[-–—:|]\s*(.+)$/);
+            if (dMatch && dMatch[1].trim() && dMatch[2].trim()) {
+              const leftPart = dMatch[1].trim();
+              const rightPart = dMatch[2].trim();
+              if (!isGrandTotalGroupName(leftPart) && (isSubHeaderKeyword(rightPart) || isSubTotalLabel(rightPart))) {
+                groupName = leftPart;
+                subLabel = rightPart;
+              }
+            }
+          }
+
+          const combined = groupName && subLabel
+            ? `${groupName} - ${subLabel}`
+            : (subLabel || groupName || '');
+          headerInfos.push({
+            combined: combined.trim(),
+            groupName: groupName.trim(),
+            subLabel: subLabel.trim()
+          });
         }
-        return headers;
+        return headerInfos;
+      }
+
+      /* ========= V7 DEDICATED CONTROL-SHEET PARSER (ورقة1 منتظمين + منازل أولى) ========= */
+      function getExactCellVal(ws, colLetter, row1Based) {
+        if (!ws || !colLetter || !row1Based) return null;
+        const cell = ws[`${colLetter}${row1Based}`];
+        if (!cell || cell.t === 'e') return null;
+        if (cell.t === 'n' && typeof cell.v === 'number' && Number.isFinite(cell.v)) {
+          return cleanFloat(cell.v, 3);
+        }
+        if (cell.v !== undefined && cell.v !== null) {
+          const s = String(cell.v).trim();
+          return s === '' ? null : s;
+        }
+        if (cell.w !== undefined && cell.w !== null) {
+          const s = String(cell.w).trim();
+          return s === '' ? null : s;
+        }
+        return null;
+      }
+
+      function getExactTotalVal(ws, colLetter, row1Based) {
+        if (!ws || !colLetter || !row1Based) return null;
+        const cell = ws[`${colLetter}${row1Based}`];
+        if (!cell || cell.t === 'e') return null;
+        if (cell.t === 'n' && typeof cell.v === 'number' && Number.isFinite(cell.v)) {
+          return Number(cell.v.toFixed(2));
+        }
+        const n = parseNumeric(cell.v ?? cell.w);
+        if (n !== null) return Number(n.toFixed(2));
+        const s = String(cell.v ?? cell.w ?? '').trim();
+        return s === '' ? null : s;
+      }
+
+      function detectControlSheetKind(ws) {
+        if (!ws || !ws['!ref']) return null;
+        const rng = XLSX.utils.decode_range(ws['!ref']);
+        const maxScanRow = Math.min(20, rng.e.r + 1);
+
+        for (let r = 1; r <= maxScanRow; r++) {
+          const b = normalizeArabic(getExactCellVal(ws, 'B', r) || '');
+          const c = normalizeArabic(getExactCellVal(ws, 'C', r) || '');
+          if (!/رقم الجلوس/.test(b) || !/اسم الطالب/.test(c)) continue;
+
+          // Check Regular Control Sheet (ورقة1): GL = المجموع, AK = اللغة العربية, DD = الرياضيات
+          const gl = normalizeArabic(getExactCellVal(ws, 'GL', r) || '');
+          const ak = normalizeArabic(getExactCellVal(ws, 'AK', r) || '');
+          const dd = normalizeArabic(getExactCellVal(ws, 'DD', r) || '');
+          if (/المجموع|مجموع/.test(gl) && /العربيه|عربي/.test(ak) && /الرياضيات|رياض/.test(dd)) {
+            return { kind: 'control-regular', headerRow: r };
+          }
+
+          // Check Manazel Control Sheet (منازل أولى): AR = مجموع, H = لغة عربية, T = رياضيات
+          const ar = normalizeArabic(getExactCellVal(ws, 'AR', r) || '');
+          const h = normalizeArabic(getExactCellVal(ws, 'H', r) || '');
+          const t = normalizeArabic(getExactCellVal(ws, 'T', r) || '');
+          if (/مجموع/.test(ar) && /عربيه|عربي/.test(h) && /رياضيات|رياض/.test(t)) {
+            return { kind: 'control-manazel', headerRow: r };
+          }
+        }
+        return null;
+      }
+
+      const REGULAR_CONTROL_SUBJECTS = [
+        {
+          id: 'arabic', name: 'اللغة العربية', isCore: true,
+          t1CW: ['K', 'L', 'M', 'N', 'O'], t1CWTot: 'P',
+          t2CW: ['V', 'W', 'X', 'Y', 'Z'], t2CWTot: 'AA',
+          writtenRows: [
+            { label: 'الامتحان الورقي', t1Col: 'Q', t1Max: 60, t2Col: 'AB', t2Max: 10 },
+            { label: 'الامتحان الإلكتروني', t1Col: null, t1Max: null, t2Col: 'AD', t2Max: 50 },
+            { label: 'مجموع الورقي والإلكتروني', t1Col: 'S', t1Max: 60, t2Col: 'AE', t2Max: 60 },
+            { label: 'متوسط الدرجة الفعلية (التحريري)', t1Col: 'T', t1Max: 30, t2Col: 'AF', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'U', t2TotalCol: 'AG', termsTotalCol: 'AH',
+          avgCWCol: 'AI', avgWCol: 'AJ', finalCol: 'AK', statusCol: 'BS'
+        },
+        {
+          id: 'english', name: 'اللغة الإنجليزية', isCore: true,
+          t1CW: ['AV', 'AW', 'AX', 'AY', 'AZ'], t1CWTot: 'BA',
+          t2CW: ['BG', 'BH', 'BI', 'BJ', 'BK'], t2CWTot: 'BL',
+          writtenRows: [
+            { label: 'الامتحان الورقي', t1Col: 'BB', t1Max: 30, t2Col: 'BM', t2Max: 5 },
+            { label: 'الامتحان الإلكتروني', t1Col: null, t1Max: null, t2Col: 'BO', t2Max: 25 },
+            { label: 'مجموع الورقي والإلكتروني', t1Col: 'BD', t1Max: 30, t2Col: 'BP', t2Max: 30 },
+            { label: 'متوسط الدرجة الفعلية (التحريري)', t1Col: 'BE', t1Max: 15, t2Col: 'BQ', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'BF', t2TotalCol: 'BR', termsTotalCol: 'BT',
+          avgCWCol: 'BU', avgWCol: 'BV', finalCol: 'BW', statusCol: 'DA'
+        },
+        {
+          id: 'math', name: 'الرياضيات', isCore: true,
+          t1CW: ['BX', 'BY', 'BZ', 'CA', 'CB'], t1CWTot: 'CC',
+          t2CW: ['CN', 'CO', 'CP', 'CQ', 'CR'], t2CWTot: 'CS',
+          writtenRows: [
+            { label: 'الامتحان الورقي', t1Col: null, t1Max: null, t2Col: 'CT', t2Max: 5 },
+            { label: 'الامتحان الإلكتروني', t1Col: null, t1Max: null, t2Col: 'CV', t2Max: 25 },
+            { label: 'مجموع الورقي والإلكتروني', t1Col: null, t1Max: null, t2Col: 'CW', t2Max: 30 },
+            { label: 'متوسط الدرجة الفعلية (التحريري)', t1Col: 'CG', t1Max: 30, t2Col: 'CX', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'CH', t2TotalCol: 'CY', termsTotalCol: 'CZ',
+          avgCWCol: 'DB', avgWCol: 'DC', finalCol: 'DD', statusCol: 'EF'
+        },
+        {
+          id: 'science', name: 'العلوم المتكاملة', isCore: true,
+          t1CW: ['DE', 'DF', 'DG', 'DH', 'DI'], t1CWTot: 'DJ',
+          t2CW: ['DS', 'DT', 'DU', 'DV', 'DW'], t2CWTot: 'DX',
+          writtenRows: [
+            { label: 'الامتحان الورقي', t1Col: 'DK', t1Max: 24, t2Col: 'DY', t2Max: 5 },
+            { label: 'الامتحان الإلكتروني', t1Col: null, t1Max: null, t2Col: 'EA', t2Max: 25 },
+            { label: 'مجموع الورقي والإلكتروني', t1Col: 'DM', t1Max: 24, t2Col: 'EB', t2Max: 30 },
+            { label: 'متوسط الدرجة الفعلية (التحريري)', t1Col: 'DN', t1Max: 30, t2Col: 'EC', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'DO', t2TotalCol: 'ED', termsTotalCol: 'EE',
+          avgCWCol: 'EG', avgWCol: 'EH', finalCol: 'EI', statusCol: 'FF'
+        },
+        {
+          id: 'history', name: 'التاريخ', isCore: true,
+          t1CW: ['EJ', 'EK', 'EL', 'EM', 'EN'], t1CWTot: 'EO',
+          t2CW: ['ES', 'ET', 'EU', 'EV', 'EW'], t2CWTot: 'EX',
+          writtenRows: [
+            { label: 'الامتحان الورقي', t1Col: 'EP', t1Max: 30, t2Col: 'EY', t2Max: 4 },
+            { label: 'الامتحان الإلكتروني', t1Col: null, t1Max: null, t2Col: 'FA', t2Max: 26 },
+            { label: 'مجموع الورقي والإلكتروني', t1Col: null, t1Max: null, t2Col: 'FB', t2Max: 30 },
+            { label: 'متوسط الدرجة الفعلية (التحريري)', t1Col: 'EP', t1Max: 30, t2Col: 'FC', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'ER', t2TotalCol: 'FD', termsTotalCol: 'FE',
+          avgCWCol: 'FG', avgWCol: 'FH', finalCol: 'FI', statusCol: 'GG'
+        },
+        {
+          id: 'philosophy', name: 'الفلسفة', isCore: true,
+          t1CW: ['FJ', 'FK', 'FL', 'FM', 'FN'], t1CWTot: 'FO',
+          t2CW: ['FT', 'FU', 'FV', 'FW', 'FX'], t2CWTot: 'FY',
+          writtenRows: [
+            { label: 'الامتحان الورقي', t1Col: 'FP', t1Max: 15, t2Col: 'FZ', t2Max: 4 },
+            { label: 'الامتحان الإلكتروني', t1Col: null, t1Max: null, t2Col: 'GB', t2Max: 26 },
+            { label: 'مجموع الورقي والإلكتروني', t1Col: 'FR', t1Max: 30, t2Col: 'GC', t2Max: 30 },
+            { label: 'متوسط الدرجة الفعلية (التحريري)', t1Col: 'FR', t1Max: 30, t2Col: 'GD', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'FS', t2TotalCol: 'GE', termsTotalCol: 'GF',
+          avgCWCol: 'GH', avgWCol: 'GI', finalCol: 'GJ', statusCol: 'GK'
+        },
+        {
+          id: 'religion', name: 'التربية الدينية', isCore: false,
+          t1CW: ['GS', 'GT', 'GU', 'GV', 'GW'], t1CWTot: 'GX',
+          t2CW: ['HD', 'HE', 'HF', 'HG', 'HH'], t2CWTot: 'HI',
+          writtenRows: [
+            { label: 'الامتحان التحريري', t1Col: 'GY', t1Max: 30, t2Col: 'HJ', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'GZ', t2TotalCol: 'HL', termsTotalCol: 'HM',
+          avgCWCol: 'HN', avgWCol: 'HO', finalCol: 'HP', statusCol: null
+        },
+        {
+          id: 'french', name: 'اللغة الفرنسية', isCore: false,
+          t1CW: ['HQ', 'HR', 'HS', 'HT', 'HU'], t1CWTot: 'HV',
+          t2CW: ['IA', 'IB', 'IC', 'ID', 'IE'], t2CWTot: 'IF',
+          writtenRows: [
+            { label: 'الامتحان التحريري', t1Col: 'HW', t1Max: 30, t2Col: 'IG', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'HX', t2TotalCol: 'II', termsTotalCol: 'IJ',
+          avgCWCol: 'IK', avgWCol: 'IL', finalCol: 'IM', statusCol: 'IS'
+        },
+        {
+          id: 'programming', name: 'البرمجة', isCore: false, isProgramming: true,
+          t1CW: ['IN', 'IO', 'IP', 'IQ', 'IR'], t1CWTot: 'IT',
+          t2CW: [null, null, 'JC', 'JD', 'JE'], t2CWTot: 'JF',
+          writtenRows: [
+            { label: 'الامتحان العملي', t1Col: 'IW', t1Max: 10, t2Col: 'JJ', t2Max: 10 },
+            { label: 'الامتحان التحريري (ورقي)', t1Col: 'IX', t1Max: 20, t2Col: 'JH', t2Max: 20 },
+            { label: 'الدرجة الفعلية (الترم الثاني)', t1Col: null, t1Max: null, t2Col: 'JG', t2Max: 30 },
+            { label: 'إجمالي الامتحان (تحريري + عملي)', t1Col: null, t1Max: null, t2Col: 'JK', t2Max: 30, isSubtotal: true }
+          ],
+          t1TotalCol: 'IY', t2TotalCol: 'JL', termsTotalCol: 'JM',
+          avgCWCol: null, avgWCol: null, finalCol: 'JN', statusCol: null
+        }
+      ];
+
+      const MANAZEL_CONTROL_SUBJECTS = [
+        { id: 'arabic', name: 'اللغة العربية', isCore: true, rawT1Col: 'G', rawT1Max: 60, t1Col: 'H', rawT2Col: 'J', rawT2Max: 60, t2Col: 'K', sumCol: 'L', finalCol: 'M' },
+        { id: 'english', name: 'اللغة الإنجليزية', isCore: true, rawT1Col: 'I', rawT1Max: 30, t1Col: 'N', rawT2Col: 'P', rawT2Max: 30, t2Col: 'Q', sumCol: 'R', finalCol: 'S' },
+        { id: 'math', name: 'الرياضيات', isCore: true, rawT1Col: 'O', rawT1Max: 30, t1Col: 'T', rawT2Col: 'V', rawT2Max: 30, t2Col: 'W', sumCol: 'X', finalCol: 'Y' },
+        { id: 'science', name: 'العلوم المتكاملة', isCore: true, rawT1Col: 'U', rawT1Max: 24, t1Col: 'Z', rawT2Col: 'AB', rawT2Max: 30, t2Col: 'AC', sumCol: 'AD', finalCol: 'AE' },
+        { id: 'history', name: 'التاريخ', isCore: true, rawT1Col: 'AA', rawT1Max: 30, t1Col: 'AF', rawT2Col: 'AH', rawT2Max: 30, t2Col: 'AI', sumCol: 'AJ', finalCol: 'AK' },
+        { id: 'philosophy', name: 'الفلسفة', isCore: true, rawT1Col: 'AG', rawT1Max: 20, t1Col: 'AL', rawT2Col: 'AN', rawT2Max: 30, t2Col: 'AO', sumCol: 'AP', finalCol: 'AQ' },
+        { id: 'religion', name: 'التربية الدينية', isCore: false, rawT1Col: 'AT', rawT1Max: 30, t1Col: 'AU', rawT2Col: 'AX', rawT2Max: 30, t2Col: 'AY', sumCol: 'AZ', finalCol: 'BA' },
+        { id: 'french', name: 'اللغة الفرنسية', isCore: false, rawT1Col: 'AW', rawT1Max: 40, t1Col: 'BB', rawT2Col: 'BD', rawT2Max: 40, t2Col: 'BE', sumCol: 'BF', finalCol: 'BG' },
+        { id: 'programming', name: 'البرمجة', isCore: false, rawT1Col: null, rawT1Max: null, t1Col: 'BH', rawT2Col: 'BI', rawT2Max: 30, t2Col: 'BJ', sumCol: 'BK', finalCol: 'BL' }
+      ];
+
+      const CW_LABELS_MAX = [
+        { label: 'اختبار الشهر الأول', max: 15 },
+        { label: 'اختبار الشهر الثاني', max: 15 },
+        { label: 'التقييمات الأسبوعية', max: 15 },
+        { label: 'كشكول الحصة والواجب', max: 15 },
+        { label: 'السلوك والمواظبة', max: 10 }
+      ];
+
+      function parseControlSheet(ws, sheetName, detected) {
+        const rng = XLSX.utils.decode_range(ws['!ref']);
+        const maxRow1 = rng.e.r + 1;
+        const students = [];
+        let skipped = 0;
+
+        if (detected.kind === 'control-regular') {
+          for (let r = detected.headerRow + 1; r <= maxRow1; r++) {
+            const rawSeat = getExactCellVal(ws, 'B', r);
+            if (rawSeat === null) continue;
+            const seatNum = parseNumeric(rawSeat);
+            if (seatNum === null || isSummaryRowSeat(rawSeat)) { skipped++; continue; }
+            const seatId = normalizeSeatId(rawSeat);
+            const nameVal = getExactCellVal(ws, 'C', r);
+            if (!seatId || !nameVal) { skipped++; continue; }
+
+            const totalVal = getExactTotalVal(ws, 'GL', r);
+            const maxTotalVal = 600;
+            const pctVal = (typeof totalVal === 'number') ? Number(((totalVal / maxTotalVal) * 100).toFixed(2)) : null;
+
+            const subjectGroups = [];
+            const subjectsFlat = [];
+            const coreStatuses = [];
+            const alertSubjects = [];
+
+            REGULAR_CONTROL_SUBJECTS.forEach((cfg, idx) => {
+              const t1Total = getExactCellVal(ws, cfg.t1TotalCol, r);
+              const t2Total = getExactCellVal(ws, cfg.t2TotalCol, r);
+              const termsTotal = getExactCellVal(ws, cfg.termsTotalCol, r);
+              const avgCW = cfg.avgCWCol ? getExactCellVal(ws, cfg.avgCWCol, r) : null;
+              const avgW = cfg.avgWCol ? getExactCellVal(ws, cfg.avgWCol, r) : null;
+              const finalScore = getExactCellVal(ws, cfg.finalCol, r);
+              let subjStatus = cfg.statusCol ? (getExactCellVal(ws, cfg.statusCol, r) || '') : '';
+              if (!subjStatus && finalScore === 'غ') subjStatus = 'غ';
+
+              if (cfg.isCore && subjStatus) coreStatuses.push(String(subjStatus).trim());
+              if (subjStatus && /راسب|غ/.test(normalizeArabic(subjStatus))) {
+                alertSubjects.push(`${cfg.name}: ${subjStatus === 'غ' ? 'غائب' : subjStatus}`);
+              }
+
+              const termRows = [];
+              termRows.push({ isSection: true, label: 'أعمال السنة (70 درجة)' });
+              CW_LABELS_MAX.forEach((cw, ci) => {
+                const v1 = cfg.t1CW[ci] ? getExactCellVal(ws, cfg.t1CW[ci], r) : null;
+                const v2 = cfg.t2CW[ci] ? getExactCellVal(ws, cfg.t2CW[ci], r) : null;
+                termRows.push({ label: cw.label, t1: v1, t2: v2, max: cw.max });
+              });
+              termRows.push({
+                label: 'إجمالي أعمال السنة',
+                t1: getExactCellVal(ws, cfg.t1CWTot, r),
+                t2: getExactCellVal(ws, cfg.t2CWTot, r),
+                max: 70,
+                isSubtotal: true
+              });
+
+              termRows.push({ isSection: true, label: cfg.isProgramming ? 'الامتحان العملي والتحريري (30 درجة)' : 'الامتحان التحريري (30 درجة)' });
+              cfg.writtenRows.forEach(wr => {
+                const v1 = wr.t1Col ? getExactCellVal(ws, wr.t1Col, r) : null;
+                const v2 = wr.t2Col ? getExactCellVal(ws, wr.t2Col, r) : null;
+                const rowObj = {
+                  label: wr.label,
+                  t1: v1,
+                  t2: v2,
+                  max: (wr.t1Max && wr.t2Max && wr.t1Max === wr.t2Max) ? wr.t1Max : (wr.t2Max ?? wr.t1Max ?? null),
+                  isSubtotal: Boolean(wr.isSubtotal)
+                };
+                if (wr.t1Max !== wr.t2Max) {
+                  rowObj.t1Max = wr.t1Max;
+                  rowObj.t2Max = wr.t2Max;
+                }
+                termRows.push(rowObj);
+              });
+
+              termRows.push({
+                label: 'إجمالي درجة الترم',
+                t1: t1Total,
+                t2: t2Total,
+                max: 100,
+                isTermTotal: true
+              });
+
+              let detailNote = '';
+              if (cfg.isProgramming) {
+                detailNote = 'الدرجة النهائية للبرمجة معتمدة كما وردت في شيت الكنترول (أعمال سنة الترم الأول + تحريري الترم الثاني).';
+              } else if (typeof finalScore === 'number' && typeof avgCW === 'number' && typeof avgW === 'number') {
+                if (Math.abs(finalScore - (avgCW + avgW)) > 0.05) {
+                  detailNote = 'الدرجة النهائية معتمدة مباشرة كما وردت في شيت الكنترول.';
+                }
+              }
+
+              subjectGroups.push({
+                id: cfg.id,
+                name: cfg.name,
+                sheetType: 'regular',
+                isCore: cfg.isCore,
+                detailMode: 'two-term-table',
+                finalLabel: 'الدرجة النهائية للمادة',
+                finalScore,
+                finalMax: 100,
+                status: subjStatus,
+                termsTotal,
+                termsTotalMax: 200,
+                avgCoursework: avgCW,
+                avgCourseworkMax: 70,
+                avgWritten: avgW,
+                avgWrittenMax: 30,
+                t1Total,
+                t2Total,
+                termRows,
+                detailNote,
+                items: [
+                  { label: 'الدرجة النهائية للمادة', value: finalScore, max: 100, isSubTotal: true }
+                ]
+              });
+
+              subjectsFlat.push({
+                name: cfg.name,
+                groupName: cfg.name,
+                subLabel: 'الدرجة النهائية للمادة',
+                isSubTotal: true,
+                sheetName,
+                category: 'subject',
+                score: finalScore,
+                max: 100,
+                order: idx
+              });
+            });
+
+            // Compute overall student status faithfully from core subject statuses
+            let overallStatus = 'ناجح';
+            if (coreStatuses.some(s => normalizeArabic(s) === 'راسب')) overallStatus = 'راسب';
+            else if (coreStatuses.some(s => /راسب ضابط/.test(normalizeArabic(s)))) overallStatus = 'راسب ضابط';
+
+            students.push(sanitizeForFirestore({
+              seatNumber: seatId,
+              name: String(nameVal).trim(),
+              grade: 'الصف الأول الثانوي — منتظم',
+              className: '',
+              rank: null,
+              total: totalVal,
+              maxTotal: maxTotalVal,
+              percentage: pctVal,
+              status: overallStatus,
+              notes: alertSubjects.length > 0 ? `تنبيه المواد: ${alertSubjects.join(' | ')}` : '',
+              metaFields: [],
+              subjects: subjectsFlat,
+              subjectGroups,
+              excelTables: [],
+              rawSections: [],
+              controlTemplate: 'control-regular',
+              updatedAt: new Date().toISOString()
+            }));
+          }
+
+          return {
+            name: sheetName,
+            isControlTemplate: true,
+            controlKind: 'control-regular',
+            controlLabel: 'شيت الكنترول — الصف الأول الثانوي (منتظمين)',
+            students,
+            skipped,
+            columns: [],
+            rows: [],
+            exactHeaderRows: [],
+            activeColIndices: []
+          };
+        }
+
+        if (detected.kind === 'control-manazel') {
+          for (let r = detected.headerRow + 1; r <= maxRow1; r++) {
+            const rawSeat = getExactCellVal(ws, 'B', r);
+            if (rawSeat === null) continue;
+            const seatNum = parseNumeric(rawSeat);
+            if (seatNum === null || isSummaryRowSeat(rawSeat)) { skipped++; continue; }
+            const seatId = normalizeSeatId(rawSeat);
+            const nameVal = getExactCellVal(ws, 'C', r);
+            if (!seatId || !nameVal) { skipped++; continue; }
+
+            const totalVal = getExactTotalVal(ws, 'AR', r);
+            const maxTotalVal = 600;
+            const pctVal = (typeof totalVal === 'number') ? Number(((totalVal / maxTotalVal) * 100).toFixed(2)) : null;
+
+            const subjectGroups = [];
+            const subjectsFlat = [];
+            let allCorePass = true;
+
+            MANAZEL_CONTROL_SUBJECTS.forEach((cfg, idx) => {
+              const rawT1 = cfg.rawT1Col ? getExactCellVal(ws, cfg.rawT1Col, r) : null;
+              const t1Val = getExactCellVal(ws, cfg.t1Col, r);
+              const rawT2 = cfg.rawT2Col ? getExactCellVal(ws, cfg.rawT2Col, r) : null;
+              const t2Val = getExactCellVal(ws, cfg.t2Col, r);
+              const sumVal = getExactCellVal(ws, cfg.sumCol, r);
+              const finalScore = getExactCellVal(ws, cfg.finalCol, r);
+
+              let subjStatus = '';
+              if (finalScore === 'غ') {
+                subjStatus = 'غ';
+                if (cfg.isCore) allCorePass = false;
+              } else if (typeof finalScore === 'number') {
+                subjStatus = finalScore >= 50 ? 'ناجح' : 'راسب';
+                if (cfg.isCore && finalScore < 50) allCorePass = false;
+              }
+
+              const manazelRows = [];
+              if (cfg.rawT1Col !== null) {
+                manazelRows.push({ label: 'الدرجة الفعلية (الترم الأول)', value: rawT1, max: cfg.rawT1Max });
+              }
+              manazelRows.push({ label: 'درجة الترم الأول', value: t1Val, max: 100, isSubtotal: true });
+              if (cfg.rawT2Col !== null) {
+                manazelRows.push({ label: 'الدرجة الفعلية (الترم الثاني)', value: rawT2, max: cfg.rawT2Max });
+              }
+              manazelRows.push({ label: 'درجة الترم الثاني', value: t2Val, max: 100, isSubtotal: true });
+              manazelRows.push({ label: 'مجموع الترمين', value: sumVal, max: 200 });
+              manazelRows.push({ label: 'الدرجة النهائية للمادة', value: finalScore, max: 100, isFinal: true });
+
+              let detailNote = '';
+              if (typeof finalScore === 'number' && typeof sumVal === 'number' && Math.abs(finalScore - (sumVal / 2)) > 0.05) {
+                detailNote = 'الدرجة النهائية معتمدة مباشرة كما وردت في شيت الكنترول.';
+              }
+
+              subjectGroups.push({
+                id: cfg.id,
+                name: cfg.name,
+                sheetType: 'manazel',
+                isCore: cfg.isCore,
+                detailMode: 'manazel-table',
+                finalLabel: 'الدرجة النهائية للمادة',
+                finalScore,
+                finalMax: 100,
+                status: subjStatus,
+                termsTotal: sumVal,
+                termsTotalMax: 200,
+                t1Total: t1Val,
+                t2Total: t2Val,
+                manazelRows,
+                detailNote,
+                items: [
+                  { label: 'الدرجة النهائية للمادة', value: finalScore, max: 100, isSubTotal: true }
+                ]
+              });
+
+              subjectsFlat.push({
+                name: cfg.name,
+                groupName: cfg.name,
+                subLabel: 'الدرجة النهائية للمادة',
+                isSubTotal: true,
+                sheetName,
+                category: 'subject',
+                score: finalScore,
+                max: 100,
+                order: idx
+              });
+            });
+
+            students.push(sanitizeForFirestore({
+              seatNumber: seatId,
+              name: String(nameVal).trim(),
+              grade: 'الصف الأول الثانوي — منازل',
+              className: '',
+              rank: null,
+              total: totalVal,
+              maxTotal: maxTotalVal,
+              percentage: pctVal,
+              status: allCorePass ? 'ناجح' : 'راسب',
+              notes: '',
+              metaFields: [],
+              subjects: subjectsFlat,
+              subjectGroups,
+              excelTables: [],
+              rawSections: [],
+              controlTemplate: 'control-manazel',
+              updatedAt: new Date().toISOString()
+            }));
+          }
+
+          return {
+            name: sheetName,
+            isControlTemplate: true,
+            controlKind: 'control-manazel',
+            controlLabel: 'شيت الكنترول — الصف الأول الثانوي (منازل)',
+            students,
+            skipped,
+            columns: [],
+            rows: [],
+            exactHeaderRows: [],
+            activeColIndices: []
+          };
+        }
+
+        return null;
       }
 
       function parseSheet(ws, sheetName) {
+        // V7: Check if this worksheet matches the school's official Control Sheet template (منتظمين / منازل)
+        const detectedControl = detectControlSheetKind(ws);
+        if (detectedControl) {
+          const parsedCtrl = parseControlSheet(ws, sheetName, detectedControl);
+          if (parsedCtrl && parsedCtrl.students.length > 0) return parsedCtrl;
+        }
+
         const aoa = readWorksheetMatrix(ws);
         if (!aoa.length) return null;
 
         let headerIdx = -1;
+        let seatColIdx = -1;
         let bestScore = -1;
         const limit = Math.min(40, aoa.length);
         for (let r = 0; r < limit; r++) {
           const row = aoa[r] || [];
           let score = 0;
           let hasSeat = false;
+          let foundSeatCol = -1;
           let nonEmptyCells = 0;
-          row.forEach(cell => {
+          row.forEach((cell, cIdx) => {
             const txt = normalizeArabic(cell);
             if (!txt) return;
             nonEmptyCells++;
-            if (isSeatHeader(txt)) { score += 25; hasSeat = true; }
+            if (isSeatHeader(txt)) { score += 30; hasSeat = true; if (foundSeatCol === -1) foundSeatCol = cIdx; }
             else if (/(اسم الطالب|^الاسم$|اسم التلميذ|student ?name|^name$)/.test(txt)) score += 10;
-            else if (/(المجموع|النسبه|السلوك|التقييم|الصف|الفصل|اللغه|التقدير|الحاله)/.test(txt)) score += 3;
+            else if (/(المجموع|النسبه|السلوك|التقييم|الصف|الفصل|اللغه|التقدير|الحاله|اعمال السن|اختبار|تحريري|عملي)/.test(txt)) score += 3;
           });
-          score += Math.min(nonEmptyCells, 15);
-          if (hasSeat && score > bestScore) { bestScore = score; headerIdx = r; }
+          score += Math.min(nonEmptyCells, 20);
+          if (hasSeat && score > bestScore) { bestScore = score; headerIdx = r; seatColIdx = foundSeatCol; }
         }
         if (headerIdx === -1) return null;
 
-        const rawHeaders = expandMergedHeaders(ws, aoa, headerIdx);
+        // Check up to 2 rows below headerIdx for sub-header rows (e.g. أعمال السنة | اختبار الشهر | تحريري | المجموع)
+        for (let step = 0; step < 2 && headerIdx + 1 < aoa.length; step++) {
+          const nextR = aoa[headerIdx + 1] || [];
+          const seatCellNext = seatColIdx >= 0 ? String(nextR[seatColIdx] || '').trim() : '';
+          const seatIsDataNum = seatCellNext !== '' && !isSeatHeader(seatCellNext) && parseNumeric(seatCellNext) !== null;
+          if (seatIsDataNum) break;
 
+          const subKeywordCount = nextR.filter(cell => isSubHeaderKeyword(cell)).length;
+          const nonEmptyTextCount = nextR.filter(cell => {
+            const s = String(cell || '').trim();
+            return s !== '' && parseNumeric(s) === null;
+          }).length;
+          const isMaxLabelRow = /(العظمي|النهايه العظمي|الدرجه النهائيه|الدرجه من|^من$|max)/.test(
+            nextR.slice(0, 6).map(v => normalizeArabic(v)).join(' ')
+          );
+          if (isMaxLabelRow) break;
+
+          if (subKeywordCount >= 2 || (nonEmptyTextCount >= 3 && (seatCellNext === '' || isSeatHeader(seatCellNext)))) {
+            const parentR = aoa[headerIdx] || [];
+            const maxC = Math.max(parentR.length, nextR.length);
+            for (let c = 0; c < maxC; c++) {
+              if (!nextR[c] && parentR[c]) nextR[c] = parentR[c];
+            }
+            headerIdx = headerIdx + 1;
+          } else {
+            break;
+          }
+        }
+
+        const headerInfos = expandMergedHeaders(ws, aoa, headerIdx);
+
+        // Detect Max Marks (النهاية العظمى) row right below headerIdx
         let maxRowIdx = -1;
         const nextRow = aoa[headerIdx + 1] || [];
         const nextRowText = nextRow.slice(0, 6).map(v => normalizeArabic(v)).join(' ');
-        if (/(العظمي|النهايه العظمي|الدرجه النهائيه|الدرجه من|^من$|max)/.test(nextRowText)) {
+        const nextSeatVal = seatColIdx >= 0 ? String(nextRow[seatColIdx] || '').trim() : '';
+        const nextRowNumCount = nextRow.filter(v => parseNumeric(v) !== null).length;
+        if (
+          /(العظمي|النهايه العظمي|الدرجه النهائيه|الدرجه من|^من$|max)/.test(nextRowText) ||
+          (!nextSeatVal && nextRowNumCount >= 3 && nextRow.slice(0, 3).every(v => parseNumeric(v) === null))
+        ) {
           maxRowIdx = headerIdx + 1;
         }
 
@@ -3129,29 +5024,113 @@ service cloud.firestore {
         const rawDataRows = aoa.slice(dataStart);
 
         const columns = [];
-        rawHeaders.forEach((h, colIdx) => {
+        headerInfos.forEach((hInfo, colIdx) => {
+          let h = hInfo.combined;
           const hasData = rawDataRows.some(r => r[colIdx] !== '' && r[colIdx] != null && String(r[colIdx]).trim() !== '');
           if (!h && !hasData) return;
           if (!h) h = `عمود ${colIdx + 1}`;
           const parsedH = extractMaxFromHeader(h);
-          let detectedMax = parsedH.max;
+          const parsedSub = extractMaxFromHeader(hInfo.subLabel || h);
+          const parsedGroup = extractMaxFromHeader(hInfo.groupName || '');
+          let detectedMax = parsedSub.max !== null ? parsedSub.max : parsedH.max;
           if (detectedMax === null && maxRowIdx !== -1) {
             detectedMax = parseNumeric(nextRow[colIdx]);
           }
           const samples = rawDataRows.slice(0, 20).map(r => r[colIdx]);
-          const role = detectColumnRole(h, samples, detectedMax);
+          const groupName = parsedGroup.label || '';
+          const subLabel = parsedSub.label || parsedH.label || h;
+          const role = detectColumnRole(h, samples, detectedMax, groupName, subLabel);
           columns.push({
             colIdx,
             key: `${sheetName}::${colIdx}::${h}`,
             rawHeader: h,
             label: parsedH.label || h,
+            groupName,
+            subLabel,
+            isSubTotal: Boolean(groupName && !isGrandTotalGroupName(groupName) && isSubTotalLabel(subLabel)),
             max: detectedMax,
             defaultRole: role,
             order: colIdx
           });
         });
 
-        return { name: sheetName, columns, rows: rawDataRows };
+        // Capture exact multi-row Excel headers (with exact colspan & rowspan) for optional sheet view
+        const activeColIndices = columns.map(c => c.colIdx);
+        const merges = ws['!merges'] || [];
+        const headerBottomIdx = maxRowIdx !== -1 ? maxRowIdx : headerIdx;
+        let headerTopIdx = headerIdx;
+
+        for (let rr = headerIdx - 1; rr >= Math.max(0, headerIdx - 2); rr--) {
+          const rCells = aoa[rr] || [];
+          const nonEmptyCount = activeColIndices.filter(c => String(rCells[c] || '').trim() !== '').length;
+          if (nonEmptyCount === 0) break;
+          const isFullBanner = merges.some(m =>
+            m.s.r <= rr && m.e.r >= rr &&
+            (m.e.c - m.s.c + 1) >= Math.max(8, Math.floor(activeColIndices.length * 0.75)) &&
+            activeColIndices.length >= 10
+          );
+          if (isFullBanner && nonEmptyCount <= 2) break;
+          headerTopIdx = rr;
+        }
+
+        const rawAoaNoVFill = (() => {
+          const rng = XLSX.utils.decode_range(ws['!ref']);
+          const out = [];
+          for (let r = headerTopIdx; r <= headerBottomIdx; r++) {
+            const rowArr = [];
+            for (let c = 0; c <= rng.e.c; c++) {
+              const cell = ws[XLSX.utils.encode_cell({ r, c })];
+              rowArr[c] = cell ? formatExactCell(cell) : '';
+            }
+            out[r] = rowArr;
+          }
+          return out;
+        })();
+
+        const covered = new Set();
+        const exactHeaderRows = [];
+        for (let r = headerTopIdx; r <= headerBottomIdx; r++) {
+          const cells = [];
+          for (let i = 0; i < activeColIndices.length; i++) {
+            const c = activeColIndices[i];
+            if (covered.has(`${r}:${c}`)) continue;
+
+            const m = merges.find(mg => mg.s.r <= r && mg.e.r >= r && mg.s.c <= c && mg.e.c >= c);
+            let rs = 1;
+            let cs = 1;
+            let txt = (rawAoaNoVFill[r] && rawAoaNoVFill[r][c]) || '';
+
+            if (m) {
+              const rEnd = Math.min(m.e.r, headerBottomIdx);
+              rs = Math.max(1, rEnd - r + 1);
+              let spanCols = 0;
+              for (let j = i; j < activeColIndices.length; j++) {
+                if (activeColIndices[j] <= m.e.c) spanCols++;
+                else break;
+              }
+              cs = Math.max(1, spanCols);
+              txt = (rawAoaNoVFill[m.s.r] && rawAoaNoVFill[m.s.r][m.s.c]) || txt;
+              for (let rr = r; rr < r + rs; rr++) {
+                for (let j = i; j < i + cs; j++) {
+                  covered.add(`${rr}:${activeColIndices[j]}`);
+                }
+              }
+            } else {
+              covered.add(`${r}:${c}`);
+            }
+
+            cells.push({ t: txt, cs, rs });
+          }
+          if (cells.length > 0) exactHeaderRows.push({ cells });
+        }
+
+        return {
+          name: sheetName,
+          columns,
+          rows: rawDataRows,
+          exactHeaderRows,
+          activeColIndices
+        };
       }
 
       function decodeCsvBuffer(arrayBuffer) {
@@ -3201,7 +5180,7 @@ service cloud.firestore {
             }
 
             columnOverrides = {};
-            previewActiveTab = 'table';
+            previewActiveTab = currentParsedSheets.some(s => s.isControlTemplate) ? 'card' : 'table';
             const sheetWrap = document.getElementById('sheetSelectorWrap');
             const sheetSel = document.getElementById('sheetSelector');
             if (currentParsedSheets.length > 1) {
@@ -3240,6 +5219,17 @@ service cloud.firestore {
         let skipped = 0;
 
         sheets.forEach(sheet => {
+          if (sheet.isControlTemplate && Array.isArray(sheet.students)) {
+            skipped += (sheet.skipped || 0);
+            sheet.students.forEach(ctrlSt => {
+              if (studentMap.has(ctrlSt.seatNumber)) {
+                studentMap.set(ctrlSt.seatNumber, mergeStudentRecords(studentMap.get(ctrlSt.seatNumber), ctrlSt));
+              } else {
+                studentMap.set(ctrlSt.seatNumber, ctrlSt);
+              }
+            });
+            return;
+          }
           const seatCol = sheet.columns.find(c => getEffectiveRole(c) === 'seat');
           if (!seatCol) return;
 
@@ -3275,6 +5265,8 @@ service cloud.firestore {
               notes: '',
               metaFields: [],
               subjects: [],
+              subjectGroups: [],
+              excelTables: [],
               rawSections: [],
               updatedAt: new Date().toISOString()
             };
@@ -3312,6 +5304,7 @@ service cloud.firestore {
                 if (st.rank === null || st.rank === '') st.rank = parseNumeric(rawVal) ?? strVal;
               } else if (role === 'total') {
                 if (st.total === null || st.total === '') st.total = parseNumeric(rawVal) ?? strVal;
+                if ((st.maxTotal === null || st.maxTotal === '') && col.max !== null) st.maxTotal = col.max;
               } else if (role === 'maxTotal') {
                 if (st.maxTotal === null || st.maxTotal === '') st.maxTotal = parseNumeric(rawVal) ?? strVal;
               } else if (role === 'percentage') {
@@ -3349,6 +5342,9 @@ service cloud.firestore {
                 );
                 const entry = {
                   name: uniqueName,
+                  groupName: col.groupName || '',
+                  subLabel: col.subLabel || col.label,
+                  isSubTotal: Boolean(col.isSubTotal),
                   sheetName: sheet.name,
                   category: role,
                   score: valToStore,
@@ -3362,6 +5358,24 @@ service cloud.firestore {
                 } else {
                   st.subjects.push(entry);
                 }
+
+                // Group sub-columns (e.g. أعمال السنة / اختبار الشهر / نصف العام / المجموع) under their subject name
+                if (col.groupName && !isGrandTotalGroupName(col.groupName) && role === 'subject') {
+                  let grp = st.subjectGroups.find(g => normalizeArabic(g.name) === normalizeArabic(col.groupName));
+                  if (!grp) {
+                    grp = { name: col.groupName, items: [] };
+                    st.subjectGroups.push(grp);
+                  }
+                  const subItem = {
+                    label: col.subLabel || col.label,
+                    value: valToStore,
+                    max: col.max !== null ? col.max : null,
+                    isSubTotal: Boolean(col.isSubTotal)
+                  };
+                  const subIdx = grp.items.findIndex(it => normalizeArabic(it.label) === normalizeArabic(subItem.label));
+                  if (subIdx >= 0) grp.items[subIdx] = subItem;
+                  else grp.items.push(subItem);
+                }
               }
             });
 
@@ -3372,6 +5386,22 @@ service cloud.firestore {
               const secObj = { key: finalKey, title: finalTitle, fields: sectionItems };
               if (secIdx >= 0) st.rawSections[secIdx] = secObj;
               else st.rawSections.push(secObj);
+
+              if (Array.isArray(sheet.exactHeaderRows) && sheet.exactHeaderRows.length > 0 && Array.isArray(sheet.activeColIndices)) {
+                const exactVals = sheet.activeColIndices.map(cIdx => {
+                  const v = row[cIdx];
+                  return (v === null || v === undefined) ? '' : String(v).trim();
+                });
+                const tblObj = {
+                  key: finalKey,
+                  title: finalTitle,
+                  headerRows: sheet.exactHeaderRows,
+                  values: exactVals
+                };
+                const tblIdx = st.excelTables.findIndex(t => t.key === finalKey);
+                if (tblIdx >= 0) st.excelTables[tblIdx] = tblObj;
+                else st.excelTables.push(tblObj);
+              }
             }
 
             if (!hasExplicitGrade && currentParsedSheets.length > 1 && !isGenericSheetName) {
@@ -3379,18 +5409,36 @@ service cloud.firestore {
             }
             st.notes = [...new Set(noteParts)].join(' | ');
 
-            // Auto-compute academic total/maxTotal/percentage only from academic subject columns
-            const academicItems = st.subjects.filter(item => (item.category || 'subject') === 'subject');
+            // Auto-compute academic total/maxTotal/percentage
             const hasTotal = st.total !== null && st.total !== undefined && st.total !== '';
             const hasMax = st.maxTotal !== null && st.maxTotal !== undefined && st.maxTotal !== '';
-            if (academicItems.length > 0 && (!hasTotal || !hasMax)) {
+            if (st.subjectGroups.length > 0 && (!hasTotal || !hasMax)) {
               let sum = 0, mxSum = 0, anyScore = false, anyMax = false;
-              academicItems.forEach(item => {
-                if (typeof item.score === 'number') { sum += item.score; anyScore = true; }
-                if (typeof item.max === 'number') { mxSum += item.max; anyMax = true; }
+              st.subjectGroups.forEach(grp => {
+                const subTotalItem = grp.items.find(it => it.isSubTotal);
+                if (subTotalItem) {
+                  if (typeof subTotalItem.value === 'number') { sum += subTotalItem.value; anyScore = true; }
+                  if (typeof subTotalItem.max === 'number') { mxSum += subTotalItem.max; anyMax = true; }
+                } else {
+                  grp.items.forEach(it => {
+                    if (typeof it.value === 'number') { sum += it.value; anyScore = true; }
+                    if (typeof it.max === 'number') { mxSum += it.max; anyMax = true; }
+                  });
+                }
               });
-              if (!hasTotal && anyScore && anyMax) st.total = Number(sum.toFixed(2));
+              if (!hasTotal && anyScore) st.total = Number(sum.toFixed(2));
               if (!hasMax && anyMax) st.maxTotal = Number(mxSum.toFixed(2));
+            } else {
+              const academicItems = st.subjects.filter(item => (item.category || 'subject') === 'subject');
+              if (academicItems.length > 0 && (!hasTotal || !hasMax)) {
+                let sum = 0, mxSum = 0, anyScore = false, anyMax = false;
+                academicItems.forEach(item => {
+                  if (typeof item.score === 'number') { sum += item.score; anyScore = true; }
+                  if (typeof item.max === 'number') { mxSum += item.max; anyMax = true; }
+                });
+                if (!hasTotal && anyScore) st.total = Number(sum.toFixed(2));
+                if (!hasMax && anyMax) st.maxTotal = Number(mxSum.toFixed(2));
+              }
             }
             if ((st.percentage === null || st.percentage === '') && typeof st.total === 'number' && typeof st.maxTotal === 'number' && st.maxTotal > 0) {
               st.percentage = Number(((st.total / st.maxTotal) * 100).toFixed(2));
@@ -3406,10 +5454,25 @@ service cloud.firestore {
       function renderPreviewContent() {
         const sheets = getSelectedSheets();
         const grid = document.getElementById('colMapperGrid');
+        const controlSheets = sheets.filter(s => s.isControlTemplate);
+        const genericSheets = sheets.filter(s => !s.isControlTemplate);
         const allCols = [];
-        sheets.forEach(s => s.columns.forEach(c => allCols.push({ sheetName: s.name, ...c })));
+        genericSheets.forEach(s => s.columns.forEach(c => allCols.push({ sheetName: s.name, ...c })));
 
-        grid.innerHTML = allCols.map(c => {
+        let ctrlBanner = '';
+        if (controlSheets.length > 0) {
+          ctrlBanner = controlSheets.map(cs =>
+            `<div class="control-template-badge" style="grid-column:1/-1;">✓ تم التعرف تلقائياً على: ${escapeHtml(cs.controlLabel)} (${escapeHtml(cs.name)} — ${cs.students.length} طالب) — القراءة المباشرة لكل مادة وتفاصيلها والمجموع الكلي مفعّلة بدقة 100%</div>`
+          ).join('');
+        }
+
+        if (allCols.length === 0 && ctrlBanner) {
+          grid.innerHTML = ctrlBanner;
+          updatePreviewTableOnly();
+          return;
+        }
+
+        grid.innerHTML = ctrlBanner + allCols.map(c => {
           const eff = getEffectiveRole(c);
           const lbl = sheets.length > 1 ? `[${c.sheetName}] ${c.rawHeader}` : c.rawHeader;
           return `
@@ -3448,12 +5511,11 @@ service cloud.firestore {
             <span style="font-size:0.82rem;color:#fef3c7;">هكذا سيظهر مربع النتيجة المفصل للطالب</span>
           </div>
           <div class="student-meta-grid">${built.metaHtml}</div>
-          ${built.hasKpis ? `<div class="kpi-grid">${built.kpiHtml}</div>` : ''}
-          ${built.hasSubjects ? `<div class="table-wrap" style="margin-bottom:0.85rem;"><table><thead><tr><th>المادة / العنصر</th>${built.hasMixedCats ? '<th class="num-cell">البند</th>' : ''}<th class="num-cell">الدرجة / القيمة</th>${built.hasAnyMax ? '<th class="num-cell">النهاية العظمى</th>' : ''}</tr></thead><tbody>${built.rowsHtml}</tbody></table></div>` : ''}
-          ${st.notes ? `<div class="result-notes"><strong>ملاحظات:</strong> ${escapeHtml(st.notes)}</div>` : ''}
+          ${built.hasSubjectCards ? `<div class="subjects-cards-block">${built.subjectsCardsHtml}</div>` : ''}
+          ${built.hasGrandTotal ? `<div class="grand-total-banner">${built.grandTotalBannerHtml}</div>` : ''}
           ${built.hasRawSections ? `<div class="raw-sections-wrap">${built.rawSectionsFullHtml}</div>` : ''}
+          ${st.notes ? `<div class="result-notes"><strong>ملاحظات:</strong> ${escapeHtml(st.notes)}</div>` : ''}
         `;
-        bindRawModeToggle(box, st, () => renderPreviewStudentSample(students));
       }
 
       function applyPreviewTabUI(students) {
@@ -3506,14 +5568,16 @@ service cloud.firestore {
             ${sample.map(s => {
               const baCount = (s.subjects || []).filter(x => x.category === 'behavior' || x.category === 'assessment').length;
               const rawCount = (s.rawSections || []).reduce((a, sec) => a + (sec.fields ? sec.fields.length : 0), 0);
+              const subjCount = Array.isArray(s.subjectGroups) && s.subjectGroups.length > 0 ? s.subjectGroups.length : rawCount;
+              const countLabel = Array.isArray(s.subjectGroups) && s.subjectGroups.length > 0 ? `${subjCount} مواد` : `${rawCount}`;
               return `
                 <tr>
                   <td><strong>${escapeHtml(s.seatNumber)}</strong></td>
                   <td>${escapeHtml(s.name || '—')}</td>
-                  <td class="num-cell"><strong>${rawCount}</strong></td>
+                  <td class="num-cell"><strong>${countLabel}</strong></td>
                   <td class="num-cell">${baCount}</td>
-                  <td class="num-cell">${formatValue(s.total)}</td>
-                  <td class="num-cell">${s.percentage != null ? formatValue(s.percentage) + (parseNumeric(s.percentage) !== null ? '%' : '') : '—'}</td>
+                  <td class="num-cell"><strong>${formatTotalValue(s.total)}</strong>${s.maxTotal ? ` / ${formatValue(s.maxTotal, 2)}` : ''}</td>
+                  <td class="num-cell">${s.percentage != null ? formatValue(s.percentage, 2) + (parseNumeric(s.percentage) !== null ? '%' : '') : '—'}</td>
                   <td class="num-cell">${escapeHtml(s.status || '—')}</td>
                 </tr>
               `;
@@ -3578,6 +5642,41 @@ service cloud.firestore {
           }
         });
         merged.subjects = subjArr;
+
+        const cloneGroup = (g) => ({
+          ...g,
+          items: Array.isArray(g.items) ? g.items.map(it => ({ ...it })) : [],
+          ...(Array.isArray(g.termRows) ? { termRows: g.termRows.map(tr => ({ ...tr })) } : {}),
+          ...(Array.isArray(g.manazelRows) ? { manazelRows: g.manazelRows.map(mr => ({ ...mr })) } : {})
+        });
+        const grpArr = Array.isArray(existing.subjectGroups)
+          ? existing.subjectGroups.map(cloneGroup)
+          : [];
+        (incoming.subjectGroups || []).forEach(ng => {
+          const gIdx = grpArr.findIndex(g => normalizeArabic(g.name) === normalizeArabic(ng.name));
+          if (gIdx >= 0) {
+            if (ng.detailMode === 'two-term-table' || ng.detailMode === 'manazel-table') {
+              grpArr[gIdx] = cloneGroup(ng);
+            } else {
+              (ng.items || []).forEach(nit => {
+                const iIdx = grpArr[gIdx].items.findIndex(it => normalizeArabic(it.label) === normalizeArabic(nit.label));
+                if (iIdx >= 0) grpArr[gIdx].items[iIdx] = { ...nit };
+                else grpArr[gIdx].items.push({ ...nit });
+              });
+            }
+          } else {
+            grpArr.push(cloneGroup(ng));
+          }
+        });
+        merged.subjectGroups = grpArr;
+
+        const tblArr = Array.isArray(existing.excelTables) ? existing.excelTables.map(t => ({ ...t })) : [];
+        (incoming.excelTables || []).forEach(nt => {
+          const tIdx = tblArr.findIndex(t => t.key === nt.key);
+          if (tIdx >= 0) tblArr[tIdx] = nt;
+          else tblArr.push(nt);
+        });
+        merged.excelTables = tblArr;
 
         const secArr = Array.isArray(existing.rawSections) ? existing.rawSections.map(s => ({ ...s })) : [];
         (incoming.rawSections || []).forEach(ns => {
